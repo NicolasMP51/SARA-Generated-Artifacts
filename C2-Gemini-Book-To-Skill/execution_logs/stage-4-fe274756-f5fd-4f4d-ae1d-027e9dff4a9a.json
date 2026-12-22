@@ -1,0 +1,16 @@
+{
+  "stage_number": 4,
+  "output_tokens": 4849,
+  "input_tokens": 128420,
+  "stage_name": "stage4-alternative_evaluation",
+  "cluster_count": 3,
+  "status": "success",
+  "ended_at": "2026-12-11T15:04:54.160840+00:00",
+  "token_usage_available": true,
+  "total_tokens": 133269,
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-11T15:03:39.422070+00:00",
+  "error_type": null,
+  "duration_ms": 74739,
+  "execution_id": "fe274756-f5fd-4f4d-ae1d-027e9dff4a9a"
+}

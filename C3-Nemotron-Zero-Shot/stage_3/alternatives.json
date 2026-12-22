@@ -1,0 +1,86 @@
+{
+  "alternatives": [
+    {
+      "alternative_id": "A1",
+      "name": "Secure Event‑Driven Microservices",
+      "description": "A highly secure, scalable architecture using DDD bounded contexts, JWT authentication, CQRS, Event Sourcing, Saga transactions, and independent microservices for each domain, with edge‑cached location lookups.",
+      "selected_patterns": [
+        "Token-Based Authentication (JWT) with OAuth2",
+        "User Service Bounded Context (Domain‑Driven Design)",
+        "Repository Pattern for User Persistence",
+        "CQRS (Command Query Responsibility Segregation) for User Management",
+        "CQRS (Command Query Responsibility Segregation) for Order Management",
+        "Event Sourcing",
+        "Saga Pattern (Distributed Transaction Management)",
+        "Microservices Architecture",
+        "Dedicated Location Service with Geospatial Index",
+        "Edge Caching / CDN for Location Data",
+        "Serverless Function-Based Location Lookup",
+        "Strategy Pattern for Pricing and Promotion Logic",
+        "Rule Engine for Configurable Promotion Logic",
+        "Decorator Pattern for Order-Level Promotional Enhancements"
+      ],
+      "addressed_drivers": [
+        "Security (high)",
+        "High availability and reliability (high)",
+        "Scalability for growth (medium)",
+        "Business model and pricing flexibility (high)",
+        "Multi-vendor and point-of-sale support (high)"
+      ],
+      "rationale": "Combines DDD bounded contexts with JWT-based authentication to enforce strong security and clear domain separation. CQRS and Event Sourcing provide separate read/write models, enabling high reliability, auditability, and independent scaling. Saga orchestrates distributed order transactions, while microservices allow each domain to scale independently. Edge caching and serverless location lookup improve response times for location queries, enhancing usability and availability. Strategy and Rule Engine patterns give flexible pricing and promotion handling, meeting business model flexibility requirements. Together these patterns address the high‑priority drivers of security, availability, reliability, scalability, and business flexibility.",
+      "assumptions": [
+        "Event versioning and schema evolution are handled properly.",
+        "Saga compensation logic is correctly implemented to maintain consistency.",
+        "Microservices can be deployed and operated with appropriate CI/CD pipelines.",
+        "External mapping service SLA guarantees sufficient availability for location queries.",
+        "Teams are capable of managing event stores and handling eventual consistency."
+      ],
+      "limitations": [
+        "Increased operational complexity due to many services, event streams, and saga coordination.",
+        "Potential latency and performance issues when crossing service boundaries.",
+        "Eventual consistency may cause temporarily stale data in read models, requiring careful UI handling.",
+        "Higher infrastructure cost for running multiple services and maintaining event stores.",
+        "Need for robust testing and monitoring of distributed transactions."
+      ]
+    },
+    {
+      "alternative_id": "A2",
+      "name": "Modular Monolith with CQRS and External Services",
+      "description": "A modular monolith core using CQRS and repository patterns, secured with JWT, and delegating location and promotional concerns to lightweight services with caching and serverless lookup.",
+      "selected_patterns": [
+        "Token-Based Authentication (JWT) with OAuth2",
+        "Repository Pattern for User Persistence",
+        "CQRS (Command Query Responsibility Segregation) for User Management",
+        "CQRS (Command Query Responsibility Segregation) for Meal Discovery",
+        "Repository Pattern for Meal Catalog",
+        "Dedicated Location Service with Geospatial Index",
+        "Edge Caching / CDN for Location Data",
+        "Serverless Function-Based Location Lookup",
+        "Strategy Pattern for Pricing and Promotion Logic",
+        "Rule Engine for Configurable Promotion Logic",
+        "Decorator Pattern for Order-Level Promotional Enhancements"
+      ],
+      "addressed_drivers": [
+        "Security (high)",
+        "Usability (high)",
+        "Availability (high)",
+        "Scalability for growth (medium)",
+        "Business model and pricing flexibility (high)",
+        "Integration with external mapping service (medium)"
+      ],
+      "rationale": "Adopts a modular monolith approach for core order and user functionalities, applying CQRS to separate read and write concerns while keeping the codebase manageable. JWT authentication secures user access. A dedicated location service with a geospatial index, edge caching, and serverless lookup ensures fast, reliable location queries, meeting availability and usability requirements. Strategy and rule engine patterns enable flexible promotion and subscription handling, supporting business model flexibility. Decorator pattern allows compositional order promotions. Selective use of microservices for high‑throughput concerns (location, promotions) provides scalability where needed without the overhead of a full microservices split. This design satisfies security, usability, availability, and business flexibility drivers while limiting architectural complexity.",
+      "assumptions": [
+        "The modular monolith can be partitioned into bounded contexts with clear CQRS read models.",
+        "The location service can be developed and deployed independently with a geospatial index that updates near real‑time.",
+        "Edge caching invalidation reliably keeps location data fresh when vendors update locations.",
+        "Business rule changes are moderate in frequency, allowing the rule engine to be updated without major refactoring."
+      ],
+      "limitations": [
+        "The monolithic core may become a performance bottleneck under heavy load, requiring scaling of the entire service.",
+        "Data duplication between the monolith and external services can increase synchronization complexity.",
+        "Limited microservice isolation may reduce fault tolerance; a monolith failure impacts all functionality.",
+        "Defining clear service contracts for the location and promotion services adds operational overhead."
+      ]
+    }
+  ]
+}

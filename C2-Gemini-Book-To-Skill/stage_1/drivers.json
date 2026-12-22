@@ -1,0 +1,44 @@
+{
+  "drivers": [
+    {
+      "name": "Security and Privacy of User Data",
+      "description": "Requirement to protect sensitive user health and profile information.",
+      "driver_type": "quality_attribute",
+      "priority": "high",
+      "source_requirement_ids": ["RF1", "RF2"],
+      "supporting_evidence": ["Sensitive health info collection is core to the mission."]
+    },
+    {
+      "name": "Availability and High-Traffic Readiness",
+      "description": "System needs to be accessible for ordering at various points of sale, including high-traffic locations.",
+      "driver_type": "quality_attribute",
+      "priority": "high",
+      "source_requirement_ids": ["RF5", "RF9"],
+      "supporting_evidence": ["The business depends on users purchasing items at points of sale."]
+    },
+    {
+      "name": "Support for Multiple Vendors",
+      "description": "The architecture must accommodate future expansion to multiple vendors.",
+      "driver_type": "business_concern",
+      "priority": "high",
+      "source_requirement_ids": [],
+      "supporting_evidence": ["Explicit long-term goal defined in the project description."]
+    },
+    {
+      "name": "Personalization and Recommendation Engine",
+      "description": "Requirement to store, process, and act upon user health data to provide recommendations.",
+      "driver_type": "functional_requirement",
+      "priority": "high",
+      "source_requirement_ids": ["RF2", "RF6"],
+      "supporting_evidence": ["Mission statement: personalization based on health goals."]
+    },
+    {
+      "name": "Integration with Maps and Location Services",
+      "description": "Integration with external services for location discovery is required for point-of-sale functionality.",
+      "driver_type": "integration_concern",
+      "priority": "medium",
+      "source_requirement_ids": ["RF9"],
+      "supporting_evidence": ["Explicit requirement for maps provider integration."]
+    }
+  ]
+}

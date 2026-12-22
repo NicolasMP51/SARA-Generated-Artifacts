@@ -1,0 +1,78 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "RF1",
+      "requirement_description": "As a user, I want to self-register in the system, and then authenticate using ID and password.",
+      "implicit_behaviors": ["Secure storage of credentials", "User session management"],
+      "ambiguities": ["What constitutes 'ID'? (Email, Username, etc.)"]
+    },
+    {
+      "requirement_id": "RF2",
+      "requirement_description": "As a user, I want to update my profile information, including dietary restrictions and health information. The profile information should be viewable and editable.",
+      "implicit_behaviors": ["Secure data storage of sensitive health info"],
+      "ambiguities": ["Is health information restricted by compliance regulations (e.g., HIPAA)?"]
+    },
+    {
+      "requirement_id": "RF3",
+      "requirement_description": "As a user, I want to update a meal order.",
+      "implicit_behaviors": ["Ability to modify or cancel pending orders"],
+      "ambiguities": ["At what point in the order lifecycle can an order no longer be updated?"]
+    },
+    {
+      "requirement_id": "RF4",
+      "requirement_description": "As a user, I want to view my order history.",
+      "implicit_behaviors": ["Persistent storage of completed transactions"],
+      "ambiguities": []
+    },
+    {
+      "requirement_id": "RF5",
+      "requirement_description": "As a user, I want to browse meal options, search for meals by ingredients or other criteria, and check meal availability per location.",
+      "implicit_behaviors": ["Real-time inventory synchronization"],
+      "ambiguities": ["What are the 'other criteria'?"]
+    },
+    {
+      "requirement_id": "RF6",
+      "requirement_description": "As a user, I want to see information about a meal, such as: ingredients, nutrition facts, ratings, reviews, etc.",
+      "implicit_behaviors": ["Aggregation of reviews and ratings"],
+      "ambiguities": []
+    },
+    {
+      "requirement_id": "RF7",
+      "requirement_description": "As a user, I want to browse promotions and coupons.",
+      "implicit_behaviors": ["Coupon validation logic"],
+      "ambiguities": ["Are promotions personalized (related to RF2)?"]
+    },
+    {
+      "requirement_id": "RF8",
+      "requirement_description": "As a user, I want to browse subscription plans.",
+      "implicit_behaviors": ["Subscription management logic"],
+      "ambiguities": []
+    },
+    {
+      "requirement_id": "RF9",
+      "requirement_description": "As a user, I want to find a pick-up location (e.g., smart fridges, vendor kosks, restaurants) using a maps provider (e.g., Google Maps).",
+      "implicit_behaviors": ["Geolocation service integration"],
+      "ambiguities": []
+    }
+  ],
+  "cross_requirement_relationships": [
+    {
+      "requirement_ids": ["RF1", "RF2"],
+      "relationship_type": "dependency",
+      "description": "User must be authenticated to update/view profile.",
+      "evidence": ["RF1 enables user identification; RF2 requires user-specific data context."]
+    },
+    {
+      "requirement_ids": ["RF2", "RF5", "RF6"],
+      "relationship_type": "shared concern",
+      "description": "Dietary restrictions and health data directly influence meal browsing and meal details.",
+      "evidence": ["Project description mentions personalized recommendations based on health goals; RF2 collects this data."]
+    },
+    {
+      "requirement_ids": ["RF3", "RF5"],
+      "relationship_type": "dependency",
+      "description": "Updates to an order (RF3) depend on available meal options (RF5).",
+      "evidence": ["Implicit business process flow."]
+    }
+  ]
+}

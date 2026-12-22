@@ -1,0 +1,198 @@
+{
+  "pattern_candidates": [
+    {
+      "cluster_id": "C1",
+      "pattern_name": "Identity Provider (IdP) / Centralized Authentication Service",
+      "description": "An architectural pattern where a dedicated, centralized service manages user identities, authentication, and token issuance for all other system components.",
+      "source_requirement_ids": [
+        "RF1"
+      ],
+      "source_quality_attribute_names": [
+        "Security"
+      ],
+      "source_driver_names": [
+        "Security and Privacy of User Data"
+      ],
+      "rationale": "Centralizing authentication ensures a single source of truth for user identity, which simplifies the secure management of credentials and facilitates consistent enforcement of security policies, directly supporting RF1 and the security/privacy driver.",
+      "limitations": [
+        "Becomes a single point of failure and a potential bottleneck if not properly scaled.",
+        "Requires secure communication protocols to prevent credential interception."
+      ]
+    },
+    {
+      "cluster_id": "C1",
+      "pattern_name": "Data Isolation / Encrypted Data Store",
+      "description": "An architectural pattern focused on isolating sensitive data into a dedicated, highly secured storage layer with strict access control and pervasive encryption at rest and in transit.",
+      "source_requirement_ids": [
+        "RF2"
+      ],
+      "source_quality_attribute_names": [
+        "Security"
+      ],
+      "source_driver_names": [
+        "Security and Privacy of User Data"
+      ],
+      "rationale": "By isolating sensitive health information and enforcing strict access controls, this pattern directly addresses the need to protect sensitive user health and profile data as requested in RF2 and mandated by the security/privacy driver.",
+      "limitations": [
+        "Adds complexity to data management and retrieval workflows.",
+        "Requires careful key management strategies to maintain effective encryption."
+      ]
+    },
+    {
+      "cluster_id": "C1",
+      "pattern_name": "API Gateway (with Security Mediation)",
+      "description": "A pattern that acts as an entry point for all client requests, offloading authentication validation, traffic management, and security policy enforcement before requests reach internal services.",
+      "source_requirement_ids": [
+        "RF1",
+        "RF2"
+      ],
+      "source_quality_attribute_names": [
+        "Security"
+      ],
+      "source_driver_names": [
+        "Security and Privacy of User Data"
+      ],
+      "rationale": "An API Gateway provides a centralized location to validate authentication (RF1) and enforce authorization policies before allowing access to user profile management APIs (RF2), enhancing security and privacy.",
+      "limitations": [
+        "Can introduce latency if not configured efficiently.",
+        "May become a single point of failure if not deployed in a high-availability configuration."
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "API Gateway",
+      "description": "An intermediary component that acts as a single entry point for all client requests, routing requests to the appropriate services, handling authentication, and potentially caching/rate limiting.",
+      "source_requirement_ids": [
+        "RF3",
+        "RF5",
+        "RF6",
+        "RF7",
+        "RF8"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Performance",
+        "Usability"
+      ],
+      "source_driver_names": [
+        "Availability and High-Traffic Readiness"
+      ],
+      "rationale": "Given the need for high-traffic readiness and availability, an API Gateway can manage traffic spikes, provide a single entry point for various points of sale, and offload cross-cutting concerns like security and rate limiting, thus helping maintain the performance required for browsing and ordering.",
+      "limitations": [
+        "Can become a single point of failure if not properly architected for high availability.",
+        "Introduces an additional network hop, which may affect latency."
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "CQRS (Command Query Responsibility Segregation)",
+      "description": "Segregating the operations that read data (queries) from the operations that update data (commands).",
+      "source_requirement_ids": [
+        "RF3",
+        "RF5"
+      ],
+      "source_quality_attribute_names": [
+        "Performance",
+        "Availability"
+      ],
+      "source_driver_names": [
+        "Availability and High-Traffic Readiness"
+      ],
+      "rationale": "High-traffic read operations (browsing/searching) can be scaled independently from write operations (updating orders). This supports performance and availability requirements by ensuring that heavy browsing traffic does not interfere with order processing.",
+      "limitations": [
+        "Increases system complexity.",
+        "Requires handling eventual consistency between the read and write models."
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "Microservices Architecture",
+      "description": "Structuring the application as a collection of small, independent services modeled around business capabilities.",
+      "source_requirement_ids": [
+        "RF3",
+        "RF5",
+        "RF6",
+        "RF7",
+        "RF8"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Performance"
+      ],
+      "source_driver_names": [
+        "Availability and High-Traffic Readiness",
+        "Personalization and Recommendation Engine"
+      ],
+      "rationale": "Allows independent scaling and deployment of services related to meal discovery, order management, and potentially a separate recommendation engine service. This supports high availability and allows the personalization engine to evolve independently as requirements grow.",
+      "limitations": [
+        "Increases operational complexity (deployment, monitoring, inter-service communication).",
+        "Managing data consistency across services can be challenging."
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "pattern_name": "API Gateway",
+      "description": "An API Gateway serves as a single entry point for client requests, routing them to the appropriate services and handling cross-cutting concerns like authentication, rate limiting, and caching.",
+      "source_requirement_ids": [
+        "RF4",
+        "RF9"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Performance",
+        "Interoperability"
+      ],
+      "source_driver_names": [
+        "Availability and High-Traffic Readiness",
+        "Integration with Maps and Location Services"
+      ],
+      "rationale": "An API Gateway effectively manages the integration with external map services (RF9) by encapsulating the call logic. It also supports high-traffic readiness (Drivers) by offloading cross-cutting concerns and providing a performant entry point for order history and location discovery.",
+      "limitations": [
+        "Introduces a single point of failure if not properly deployed with high availability.",
+        "Can become a performance bottleneck if not scaled appropriately."
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "pattern_name": "Backend-for-Frontends (BFF)",
+      "description": "The Backend-for-Frontends pattern provides dedicated backend services for specific types of client interfaces (e.g., mobile apps vs. web apps), optimizing the API responses for the specific needs of each front-end.",
+      "source_requirement_ids": [
+        "RF4",
+        "RF9"
+      ],
+      "source_quality_attribute_names": [
+        "Performance",
+        "Interoperability"
+      ],
+      "source_driver_names": [
+        "Availability and High-Traffic Readiness"
+      ],
+      "rationale": "BFF can tailor the order history (RF4) and location discovery (RF9) data delivery to meet performance requirements by reducing payload sizes and aggregating data from multiple services, which supports high-traffic responsiveness.",
+      "limitations": [
+        "May lead to code duplication between different BFF implementations.",
+        "Increases complexity in maintaining and deploying multiple backend components."
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "pattern_name": "Service Aggregator",
+      "description": "A service that aggregates data from multiple internal and external sources (such as map providers and internal order databases) and presents a unified response to the client.",
+      "source_requirement_ids": [
+        "RF4",
+        "RF9"
+      ],
+      "source_quality_attribute_names": [
+        "Interoperability",
+        "Performance"
+      ],
+      "source_driver_names": [
+        "Integration with Maps and Location Services"
+      ],
+      "rationale": "A service aggregator is well-suited for merging internal order data (RF4) with external geospatial data (RF9) to provide a seamless client experience. It abstracts the integration with external map providers.",
+      "limitations": [
+        "Performance is dependent on the slowest underlying service.",
+        "Increased risk of failure if the aggregator is not resilient to upstream service outages."
+      ]
+    }
+  ]
+}

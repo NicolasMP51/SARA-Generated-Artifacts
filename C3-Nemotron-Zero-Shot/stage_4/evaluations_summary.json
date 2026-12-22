@@ -1,0 +1,16 @@
+{
+  "summary": [
+    {
+      "alternative_id": "A1",
+      "name": "Secure Event‑Driven Microservices",
+      "description": "A highly secure, scalable architecture using DDD bounded contexts, JWT authentication, CQRS, Event Sourcing, Saga transactions, and independent microservices for each domain, with edge‑cached location lookups.",
+      "satisfaction_score": 84.2
+    },
+    {
+      "alternative_id": "A2",
+      "name": "Modular Monolith with CQRS and External Services",
+      "description": "A modular monolith core using CQRS and repository patterns, secured with JWT, and delegating location and promotional concerns to lightweight services with caching and serverless lookup.",
+      "satisfaction_score": 79.2
+    }
+  ]
+}

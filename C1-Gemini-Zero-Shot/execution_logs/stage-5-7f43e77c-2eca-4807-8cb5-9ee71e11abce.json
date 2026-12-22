@@ -1,0 +1,16 @@
+{
+  "stage_number": 5,
+  "output_tokens": 3668,
+  "input_tokens": 129659,
+  "stage_name": "stage5-adr_generation",
+  "cluster_count": 3,
+  "status": "success",
+  "ended_at": "2026-12-11T14:53:50.929682+00:00",
+  "token_usage_available": true,
+  "total_tokens": 133327,
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-11T14:53:27.869369+00:00",
+  "error_type": null,
+  "duration_ms": 23060,
+  "execution_id": "7f43e77c-2eca-4807-8cb5-9ee71e11abce"
+}

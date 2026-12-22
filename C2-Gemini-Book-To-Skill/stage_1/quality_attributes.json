@@ -1,0 +1,39 @@
+{
+  "quality_attributes": [
+    {
+      "name": "Security",
+      "description": "Protection of user sensitive health data and credentials.",
+      "rationale": "The system processes user dietary and health information, which is sensitive.",
+      "source_requirement_ids": ["RF1", "RF2"],
+      "priority": "high"
+    },
+    {
+      "name": "Availability",
+      "description": "System readiness for users to browse and purchase meals.",
+      "rationale": "Users need to browse and check availability at locations; downtime directly impacts revenue.",
+      "source_requirement_ids": ["RF5", "RF9"],
+      "priority": "high"
+    },
+    {
+      "name": "Performance",
+      "description": "Responsiveness of searches and map lookups.",
+      "rationale": "Users expect quick response times when searching for meals or locations.",
+      "source_requirement_ids": ["RF5", "RF9"],
+      "priority": "medium"
+    },
+    {
+      "name": "Interoperability",
+      "description": "Integration with external services like map providers.",
+      "rationale": "RF9 specifically mentions integration with a maps provider.",
+      "source_requirement_ids": ["RF9"],
+      "priority": "medium"
+    },
+    {
+      "name": "Usability",
+      "description": "Intuitive browsing and order management.",
+      "rationale": "Startups need high user adoption; the system must be easy to use for meals and subscriptions.",
+      "source_requirement_ids": ["RF5", "RF8"],
+      "priority": "medium"
+    }
+  ]
+}

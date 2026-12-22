@@ -1,0 +1,31 @@
+{
+  "clusters": [
+    {
+      "cluster_id": "C1",
+      "name": "User Identity and Health Data Management",
+      "description": "Cluster encompassing user registration, authentication, profile management, and sensitive health information handling.",
+      "requirement_ids": ["RF1", "RF2"],
+      "quality_attributes": ["Security"],
+      "drivers": ["Security and Privacy of User Data"],
+      "rationale": "Strong functional dependency between user registration and profile management, both requiring high security due to sensitive health data."
+    },
+    {
+      "cluster_id": "C2",
+      "name": "Meal Discovery, Availability, and Ordering",
+      "description": "Cluster focusing on browsing, searching, viewing meal details, availability checking, and order management.",
+      "requirement_ids": ["RF3", "RF5", "RF6", "RF7", "RF8"],
+      "quality_attributes": ["Availability", "Performance", "Usability"],
+      "drivers": ["Availability and High-Traffic Readiness", "Personalization and Recommendation Engine"],
+      "rationale": "These requirements revolve around the core purchasing flow and the interactions between users and the inventory of meals offered by the ghost kitchen."
+    },
+    {
+      "cluster_id": "C3",
+      "name": "Point of Sale and Logistics",
+      "description": "Cluster encompassing location discovery and order history retrieval.",
+      "requirement_ids": ["RF4", "RF9"],
+      "quality_attributes": ["Availability", "Interoperability", "Performance"],
+      "drivers": ["Availability and High-Traffic Readiness", "Integration with Maps and Location Services"],
+      "rationale": "These requirements focus on the physical interactions with the ghost kitchen system (finding a pickup location and reviewing completed order history)."
+    }
+  ]
+}

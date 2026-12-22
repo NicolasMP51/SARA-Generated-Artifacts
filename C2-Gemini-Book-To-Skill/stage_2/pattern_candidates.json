@@ -1,0 +1,213 @@
+{
+  "pattern_candidates": [
+    {
+      "cluster_id": "C1",
+      "pattern_name": "Identity Provider (IdP) / Centralized Authentication Service",
+      "description": "A centralized service or dedicated module responsible for managing user identity, authentication, and token issuance (e.g., OIDC, OAuth2). This offloads authentication logic from individual business services, ensuring consistency and centralized security policy application.",
+      "source_requirement_ids": [
+        "RF1"
+      ],
+      "source_quality_attribute_names": [
+        "Security"
+      ],
+      "source_driver_names": [
+        "Security and Privacy of User Data"
+      ],
+      "rationale": "Centralizing authentication is a standard security tactic to reduce the attack surface and simplify credential management. It ensures that sensitive authentication logic and credential storage are isolated and hardened, directly supporting the Security driver.",
+      "limitations": [
+        "Becomes a potential single point of failure (requires high availability/redundancy).",
+        "If not properly architected (e.g., via gateway), can become a performance bottleneck."
+      ]
+    },
+    {
+      "cluster_id": "C1",
+      "pattern_name": "Data Encapsulation / User Profile Service",
+      "description": "A dedicated service (Bounded Context) that owns user profile data, including sensitive health and dietary information. Other services access this information only via controlled APIs, preventing direct database-level access to sensitive PII/PHI.",
+      "source_requirement_ids": [
+        "RF2"
+      ],
+      "source_quality_attribute_names": [
+        "Security"
+      ],
+      "source_driver_names": [
+        "Security and Privacy of User Data"
+      ],
+      "rationale": "By encapsulating health and profile data within a single bounded context, we enforce information hiding and strict access control. This makes it easier to implement field-level encryption, audit logging, and data masking, aligning with the mandate to protect sensitive user health data.",
+      "limitations": [
+        "Increases inter-service communication overhead for data retrieval.",
+        "Requires careful design to avoid becoming a data monolith if too many unrelated profile attributes are added."
+      ]
+    },
+    {
+      "cluster_id": "C1",
+      "pattern_name": "Security Gateway / API Gateway",
+      "description": "A component acting as the entry point for all client requests, responsible for verifying authentication (e.g., validating JWTs) and enforcing coarse-grained authorization policies before requests reach the internal services.",
+      "source_requirement_ids": [
+        "RF1",
+        "RF2"
+      ],
+      "source_quality_attribute_names": [
+        "Security"
+      ],
+      "source_driver_names": [
+        "Security and Privacy of User Data"
+      ],
+      "rationale": "This acts as a first line of defense, ensuring that only authenticated requests proceed into the system. It abstracts the complexity of identity verification away from the domain services and supports centralized auditing and policy enforcement for secure data access.",
+      "limitations": [
+        "Can lead to a distributed monolith if domain logic (like profile updates) is improperly moved into the gateway.",
+        "Must be carefully managed to avoid becoming a scaling bottleneck."
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "Service-Oriented Architecture (Microservices)",
+      "description": "Decomposes the application into a set of loosely coupled, independently deployable, and small services, each focusing on a specific business capability (e.g., catalog, ordering, user profile, health profile).",
+      "source_requirement_ids": [
+        "RF5",
+        "RF6",
+        "RF8"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Performance",
+        "Usability"
+      ],
+      "source_driver_names": [
+        "Availability and High-Traffic Readiness",
+        "Personalization and Recommendation Engine"
+      ],
+      "rationale": "Supports high availability by isolating services so that a failure in one (e.g., recommendation engine) does not take down core ordering. Enables independent scaling of high-traffic ordering services versus background personalization processing. Facilitates team independence as the business scales.",
+      "limitations": [
+        "Increases operational complexity (service discovery, distributed tracing, network communication).",
+        "Data consistency challenges across distributed services (e.g., keeping meal availability updated across multiple points of sale)."
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "API Gateway",
+      "description": "An intermediary component that serves as a single entry point for client requests, routing them to the appropriate backend services, aggregating responses, and handling cross-cutting concerns (e.g., authentication, rate limiting, request transformation).",
+      "source_requirement_ids": [
+        "RF5",
+        "RF6",
+        "RF7"
+      ],
+      "source_quality_attribute_names": [
+        "Performance",
+        "Usability"
+      ],
+      "source_driver_names": [
+        "Availability and High-Traffic Readiness"
+      ],
+      "rationale": "Improves performance and usability for mobile/web clients by aggregating responses (e.g., combining meal info with ratings/promotions) and providing a stable interface even as internal services evolve. Centralizes traffic management for high-traffic scenarios.",
+      "limitations": [
+        "Can become a single point of failure or performance bottleneck if not scaled independently.",
+        "Adds latency due to an extra network hop."
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "CQRS (Command Query Responsibility Segregation)",
+      "description": "Separates the read model and operations from the write model and operations, typically using different data stores optimized for the specific workload.",
+      "source_requirement_ids": [
+        "RF3",
+        "RF5",
+        "RF6"
+      ],
+      "source_quality_attribute_names": [
+        "Performance",
+        "Availability"
+      ],
+      "source_driver_names": [
+        "Availability and High-Traffic Readiness"
+      ],
+      "rationale": "Ideal for scenarios with high read volume (browsing meals, searching) vs. write volume (ordering). Allows the read side to be aggressively cached or scaled independently, satisfying Performance and High-Traffic Readiness drivers.",
+      "limitations": [
+        "Introduces eventual consistency challenges, which must be carefully managed for order status and meal availability.",
+        "Increased system complexity due to synchronization needs between read and write sides."
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "Event-Driven Architecture",
+      "description": "Services communicate by publishing and consuming events, rather than direct synchronous calls. Asynchronous processing allows the system to react to changes.",
+      "source_requirement_ids": [
+        "RF3",
+        "RF5"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Performance"
+      ],
+      "source_driver_names": [
+        "Personalization and Recommendation Engine"
+      ],
+      "rationale": "Highly effective for the recommendation engine (harvesting purchase history/ratings) without blocking the user's ordering experience. Improves availability as services are decoupled; one can be offline without breaking the entire chain.",
+      "limitations": [
+        "Complex to trace and debug due to the distributed, asynchronous nature of event flows.",
+        "Requires robust message broker infrastructure."
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "pattern_name": "API Gateway",
+      "description": "An intermediary component that provides a single entry point for client requests, routing to internal services and handling common concerns like authentication or rate limiting.",
+      "source_requirement_ids": [
+        "RF9"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Interoperability"
+      ],
+      "source_driver_names": [
+        "Integration with Maps and Location Services",
+        "Availability and High-Traffic Readiness"
+      ],
+      "rationale": "An API Gateway effectively abstracts the external map/location services, allowing for uniform integration. It supports high-traffic readiness by managing request routing and load balancing efficiently.",
+      "limitations": [
+        "Becomes a potential single point of failure if not appropriately scaled or redundant.",
+        "Can add latency to the request path."
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "pattern_name": "Backend for Frontend (BFF)",
+      "description": "A specific backend component tailored for a specific user experience (e.g., mobile vs. web UI).",
+      "source_requirement_ids": [
+        "RF4",
+        "RF9"
+      ],
+      "source_quality_attribute_names": [
+        "Performance",
+        "Availability"
+      ],
+      "source_driver_names": [
+        "Availability and High-Traffic Readiness"
+      ],
+      "rationale": "BFF allows optimizing the responsiveness of order history retrieval and location search specifically for the UI needs of Pharmacy Food's point-of-sale systems, improving performance.",
+      "limitations": [
+        "Risk of code duplication across different BFFs.",
+        "Increases the number of services to manage."
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "pattern_name": "Caching",
+      "description": "Storage of frequently accessed data (like pick-up location metadata) to reduce latency and load on origin services.",
+      "source_requirement_ids": [
+        "RF9"
+      ],
+      "source_quality_attribute_names": [
+        "Performance"
+      ],
+      "source_driver_names": [
+        "Availability and High-Traffic Readiness",
+        "Integration with Maps and Location Services"
+      ],
+      "rationale": "Caching map-related location data can significantly improve performance for lookups, especially during high-traffic periods, and ensures responsiveness.",
+      "limitations": [
+        "Cache invalidation challenges.",
+        "Risk of serving stale data if not handled correctly."
+      ]
+    }
+  ]
+}

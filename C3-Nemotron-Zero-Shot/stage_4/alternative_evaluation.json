@@ -1,0 +1,1350 @@
+{
+  "alternative_evaluation": [
+    {
+      "cluster_id": "C1",
+      "cluster_name": "User Management & Account Settings",
+      "evaluations": [
+        {
+          "alternative_id": "A1",
+          "requirement_evaluations": [
+            {
+              "requirement_id": "RF1",
+              "status": "satisfied",
+              "rationale": "The User Service bounded context with JWT authentication supports self-registration and authentication via ID and password."
+            },
+            {
+              "requirement_id": "RF2",
+              "status": "satisfied",
+              "rationale": "User profile updates are handled by the User Service bounded context using the repository pattern, enabling viewable and editable profile information."
+            }
+          ],
+          "quality_attribute_evaluations": [
+            {
+              "quality_attribute": "Security",
+              "status": "satisfied",
+              "rationale": "JWT token-based authentication with OAuth2 and DDD bounded contexts provide strong protection for credentials and personal data."
+            },
+            {
+              "quality_attribute": "Privacy",
+              "status": "satisfied",
+              "rationale": "High security measures and separation of concerns support compliance with privacy expectations, though explicit privacy controls are not detailed."
+            },
+            {
+              "quality_attribute": "Usability",
+              "status": "moderate",
+              "rationale": "Edge caching and serverless location lookup improve location usability, but inter-service latency and eventual consistency may affect overall user experience."
+            },
+            {
+              "quality_attribute": "Maintainability",
+              "status": "satisfied",
+              "rationale": "DDD bounded contexts, CQRS, and event sourcing promote modularity and clear ownership, facilitating modifications to user profiles and related functionality."
+            }
+          ],
+          "driver_evaluations": [
+            {
+              "driver": "Security and privacy of user data",
+              "status": "satisfied",
+              "rationale": "High security posture and robust authentication meet the driver requirement."
+            },
+            {
+              "driver": "Business model and pricing flexibility",
+              "status": "satisfied",
+              "rationale": "Strategy and Rule Engine patterns enable flexible pricing, promotions, and subscription handling."
+            },
+            {
+              "driver": "Multi-vendor and point-of-sale support",
+              "status": "satisfied",
+              "rationale": "Independent microservices for each domain, including a dedicated location service, support multiple vendors and POS integration."
+            }
+          ],
+          "advantages": [
+            {
+              "description": "JWT token-based authentication with OAuth2 provides secure, standardized user authentication.",
+              "affected_criteria": [
+                "Security",
+                "Privacy",
+                "Usability"
+              ]
+            },
+            {
+              "description": "User Service bounded context enforces clear domain separation for user management.",
+              "affected_criteria": [
+                "Maintainability",
+                "Security"
+              ]
+            },
+            {
+              "description": "Repository pattern ensures reliable persistence of user data.",
+              "affected_criteria": [
+                "Maintainability",
+                "Security"
+              ]
+            },
+            {
+              "description": "CQRS separates read and write models for user management, improving scalability and maintainability.",
+              "affected_criteria": [
+                "Maintainability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Event sourcing provides auditability and state reconstruction for security and compliance.",
+              "affected_criteria": [
+                "Security",
+                "Privacy"
+              ]
+            },
+            {
+              "description": "Saga pattern orchestrates distributed transactions, ensuring consistency across services.",
+              "affected_criteria": [
+                "Maintainability",
+                "Business model and pricing flexibility"
+              ]
+            },
+            {
+              "description": "Microservices architecture allows independent scaling of user management and other domains.",
+              "affected_criteria": [
+                "Scalability",
+                "Maintainability"
+              ]
+            },
+            {
+              "description": "Dedicated location service with geospatial index enhances location lookup performance.",
+              "affected_criteria": [
+                "Usability"
+              ]
+            },
+            {
+              "description": "Edge caching and CDN reduce latency for location queries.",
+              "affected_criteria": [
+                "Usability"
+              ]
+            },
+            {
+              "description": "Serverless function-based location lookup offers scalable, cost-effective service.",
+              "affected_criteria": [
+                "Usability",
+                "Scalability"
+              ]
+            },
+            {
+              "description": "Strategy pattern enables flexible pricing and promotion logic.",
+              "affected_criteria": [
+                "Business model and pricing flexibility"
+              ]
+            },
+            {
+              "description": "Rule engine allows configurable promotion rules without code changes.",
+              "affected_criteria": [
+                "Business model and pricing flexibility"
+              ]
+            },
+            {
+              "description": "Decorator pattern composes order-level promotional enhancements.",
+              "affected_criteria": [
+                "Usability",
+                "Business model and pricing flexibility"
+              ]
+            }
+          ],
+          "disadvantages": [
+            {
+              "description": "High operational complexity due to many services, event streams, and saga coordination.",
+              "affected_criteria": [
+                "Maintainability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Potential latency and performance issues when crossing service boundaries.",
+              "affected_criteria": [
+                "Usability"
+              ]
+            },
+            {
+              "description": "Eventual consistency may cause temporarily stale data in read models.",
+              "affected_criteria": [
+                "Usability",
+                "Maintainability"
+              ]
+            },
+            {
+              "description": "Higher infrastructure cost for running multiple services and maintaining event stores.",
+              "affected_criteria": [
+                "Maintainability",
+                "Scalability"
+              ]
+            },
+            {
+              "description": "Need for robust testing and monitoring of distributed transactions.",
+              "affected_criteria": [
+                "Maintainability"
+              ]
+            }
+          ],
+          "satisfaction_score": 85,
+          "satisfaction_level": "high",
+          "overall_rationale": "Alternative A1 scores high because it strongly satisfies security and privacy requirements through JWT authentication and DDD bounded contexts, meets business model flexibility with strategy and rule engine patterns, and provides scalable, maintainable architecture. While the increased complexity and potential latency introduce some usability concerns, the overall impact remains positive, leading to a high satisfaction score."
+        },
+        {
+          "alternative_id": "A2",
+          "requirement_evaluations": [
+            {
+              "requirement_id": "RF1",
+              "status": "satisfied",
+              "rationale": "JWT authentication with OAuth2 and repository pattern support self-registration and authentication via ID and password."
+            },
+            {
+              "requirement_id": "RF2",
+              "status": "satisfied",
+              "rationale": "User profile updates are handled via the repository pattern and CQRS in the modular monolith, enabling viewable and editable profile information."
+            }
+          ],
+          "quality_attribute_evaluations": [
+            {
+              "quality_attribute": "Security",
+              "status": "satisfied",
+              "rationale": "JWT token-based authentication with OAuth2 and repository pattern provide strong protection for credentials and personal data."
+            },
+            {
+              "quality_attribute": "Privacy",
+              "status": "partially_satisfied",
+              "rationale": "Security is high, but explicit privacy controls such as data minimization or encryption at rest are not detailed, leading to partial satisfaction."
+            },
+            {
+              "quality_attribute": "Usability",
+              "status": "satisfied",
+              "rationale": "Dedicated location service with geospatial index, edge caching, and serverless lookup improve location usability, and the modular monolith offers an intuitive experience for profile management."
+            },
+            {
+              "quality_attribute": "Maintainability",
+              "status": "satisfied",
+              "rationale": "CQRS and repository patterns within a modular monolith provide clear separation of concerns, facilitating modifications to user profiles and related features."
+            }
+          ],
+          "driver_evaluations": [
+            {
+              "driver": "Security and privacy of user data",
+              "status": "satisfied",
+              "rationale": "High security via JWT authentication meets the driver's security requirement."
+            },
+            {
+              "driver": "Business model and pricing flexibility",
+              "status": "satisfied",
+              "rationale": "Strategy and Rule Engine patterns enable flexible pricing, promotions, and subscription plans."
+            },
+            {
+              "driver": "Multi-vendor and point-of-sale support",
+              "status": "satisfied",
+              "rationale": "Although a monolith, the dedicated location service and clear module boundaries support multiple vendors and POS integration."
+            }
+          ],
+          "advantages": [
+            {
+              "description": "JWT token-based authentication with OAuth2 ensures secure user authentication.",
+              "affected_criteria": [
+                "Security",
+                "Privacy",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Repository pattern for user persistence provides reliable data access.",
+              "affected_criteria": [
+                "Maintainability",
+                "Security"
+              ]
+            },
+            {
+              "description": "CQRS separates read and write concerns for user and meal management, improving scalability and maintainability.",
+              "affected_criteria": [
+                "Maintainability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Dedicated location service with geospatial index enhances location query performance.",
+              "affected_criteria": [
+                "Usability"
+              ]
+            },
+            {
+              "description": "Edge caching and CDN reduce latency for location data.",
+              "affected_criteria": [
+                "Usability"
+              ]
+            },
+            {
+              "description": "Serverless function-based location lookup offers scalable, cost-effective service.",
+              "affected_criteria": [
+                "Usability",
+                "Scalability"
+              ]
+            },
+            {
+              "description": "Strategy pattern enables flexible pricing and promotion logic.",
+              "affected_criteria": [
+                "Business model and pricing flexibility"
+              ]
+            },
+            {
+              "description": "Rule engine allows configurable promotion rules without code changes.",
+              "affected_criteria": [
+                "Business model and pricing flexibility"
+              ]
+            },
+            {
+              "description": "Decorator pattern composes order-level promotional enhancements.",
+              "affected_criteria": [
+                "Usability",
+                "Business model and pricing flexibility"
+              ]
+            }
+          ],
+          "disadvantages": [
+            {
+              "description": "Monolithic core may become a performance bottleneck under heavy load, requiring scaling of the entire service.",
+              "affected_criteria": [
+                "Scalability",
+                "Maintainability"
+              ]
+            },
+            {
+              "description": "Data duplication between monolith and external services increases synchronization complexity.",
+              "affected_criteria": [
+                "Maintainability"
+              ]
+            },
+            {
+              "description": "Limited microservice isolation reduces fault tolerance; a monolith failure impacts all functionality.",
+              "affected_criteria": [
+                "Maintainability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Operational overhead for defining and maintaining service contracts for location and promotion services.",
+              "affected_criteria": [
+                "Maintainability"
+              ]
+            }
+          ],
+          "satisfaction_score": 82,
+          "satisfaction_level": "high",
+          "overall_rationale": "Alternative A2 also achieves high satisfaction by providing secure authentication, clear modular structure via CQRS, and flexible pricing capabilities. The main drawback is the potential performance bottleneck of the monolithic core, but overall the architecture meets the architectural concern's requirements and drivers effectively."
+        }
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "cluster_name": "Order Management",
+      "evaluations": [
+        {
+          "alternative_id": "A1",
+          "requirement_evaluations": [
+            {
+              "requirement_id": "RF3",
+              "status": "satisfied",
+              "rationale": "Saga transactions and CQRS command handling enable reliable updates to meal orders."
+            },
+            {
+              "requirement_id": "RF4",
+              "status": "satisfied",
+              "rationale": "CQRS read model provides consistent order history view for users."
+            }
+          ],
+          "quality_attribute_evaluations": [
+            {
+              "quality_attribute": "Reliability",
+              "status": "satisfied",
+              "rationale": "Event-driven architecture with saga ensures transactional integrity and fault isolation."
+            },
+            {
+              "quality_attribute": "Availability",
+              "status": "satisfied",
+              "rationale": "Independent microservices and edge caching enable high availability of order and location services."
+            },
+            {
+              "quality_attribute": "Security",
+              "status": "satisfied",
+              "rationale": "JWT/OAuth2 authentication and security patterns protect user credentials and health data."
+            },
+            {
+              "quality_attribute": "Privacy",
+              "status": "partially_satisfied",
+              "rationale": "Security measures protect data, but explicit privacy controls are not detailed."
+            },
+            {
+              "quality_attribute": "Usability",
+              "status": "partially_satisfied",
+              "rationale": "Complex service boundaries may increase UI complexity for end‑users."
+            },
+            {
+              "quality_attribute": "Maintainability",
+              "status": "satisfied",
+              "rationale": "DDD bounded contexts and clear service contracts facilitate modular maintenance."
+            }
+          ],
+          "driver_evaluations": [
+            {
+              "driver": "High availability and reliability",
+              "status": "satisfied",
+              "rationale": "Microservices scale independently, saga ensures reliable distributed transactions, and edge caching supports continuous access."
+            },
+            {
+              "driver": "Security and privacy",
+              "status": "satisfied",
+              "rationale": "Strong authentication and security patterns meet high security and privacy requirements."
+            },
+            {
+              "driver": "Business model and pricing flexibility",
+              "status": "satisfied",
+              "rationale": "Strategy and rule engine patterns enable flexible pricing, promotions, and subscription handling."
+            }
+          ],
+          "advantages": [
+            {
+              "description": "Strong security and domain isolation via JWT and DDD bounded contexts",
+              "affected_criteria": [
+                "Security",
+                "Reliability",
+                "Maintainability"
+              ]
+            },
+            {
+              "description": "Independent microservices enable high scalability and reliability",
+              "affected_criteria": [
+                "Availability",
+                "Reliability",
+                "Business model and pricing flexibility"
+              ]
+            },
+            {
+              "description": "Edge caching and serverless location lookup improve response times and availability",
+              "affected_criteria": [
+                "Availability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Strategy and rule engine allow flexible pricing and promotions",
+              "affected_criteria": [
+                "Business model and pricing flexibility"
+              ]
+            }
+          ],
+          "disadvantages": [
+            {
+              "description": "High operational complexity and infrastructure cost",
+              "affected_criteria": [
+                "Maintainability",
+                "Availability"
+              ]
+            },
+            {
+              "description": "Potential latency and performance issues across service boundaries",
+              "affected_criteria": [
+                "Availability",
+                "Reliability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Eventual consistency may cause temporarily stale read data",
+              "affected_criteria": [
+                "Reliability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Need for robust testing and monitoring of distributed transactions",
+              "affected_criteria": [
+                "Maintainability",
+                "Reliability"
+              ]
+            }
+          ],
+          "satisfaction_score": 88,
+          "satisfaction_level": "high",
+          "overall_rationale": "A1 fully satisfies order update and history requirements, meets high reliability, availability, security, and business flexibility, though its complexity introduces operational challenges that slightly affect usability and maintainability."
+        },
+        {
+          "alternative_id": "A2",
+          "requirement_evaluations": [
+            {
+              "requirement_id": "RF3",
+              "status": "satisfied",
+              "rationale": "CQRS command layer in the modular monolith supports reliable updates to meal orders."
+            },
+            {
+              "requirement_id": "RF4",
+              "status": "satisfied",
+              "rationale": "CQRS read model provides consistent order history view for users."
+            }
+          ],
+          "quality_attribute_evaluations": [
+            {
+              "quality_attribute": "Reliability",
+              "status": "partially_satisfied",
+              "rationale": "Monolithic core can become a performance bottleneck under heavy load, limiting reliability, though CQRS improves read scalability."
+            },
+            {
+              "quality_attribute": "Availability",
+              "status": "satisfied",
+              "rationale": "Dedicated location service with caching and serverless lookup ensures fast, reliable access."
+            },
+            {
+              "quality_attribute": "Security",
+              "status": "satisfied",
+              "rationale": "JWT authentication secures user access and data."
+            },
+            {
+              "quality_attribute": "Privacy",
+              "status": "satisfied",
+              "rationale": "Security mechanisms protect personal and health data, complying with privacy expectations."
+            },
+            {
+              "quality_attribute": "Usability",
+              "status": "satisfied",
+              "rationale": "Modular monolith simplifies UI interactions and reduces complexity for users."
+            },
+            {
+              "quality_attribute": "Maintainability",
+              "status": "satisfied",
+              "rationale": "Clear CQRS boundaries and modular structure aid understanding and modification."
+            }
+          ],
+          "driver_evaluations": [
+            {
+              "driver": "High availability and reliability",
+              "status": "partially_satisfied",
+              "rationale": "Availability is high via external services, but reliability may be constrained by the monolith’s scaling limitations."
+            },
+            {
+              "driver": "Security and privacy",
+              "status": "satisfied",
+              "rationale": "JWT and security patterns meet security and privacy requirements."
+            },
+            {
+              "driver": "Business model and pricing flexibility",
+              "status": "satisfied",
+              "rationale": "Strategy and rule engine patterns support flexible pricing and promotions."
+            }
+          ],
+          "advantages": [
+            {
+              "description": "Simpler deployment and operation with a single monolithic codebase",
+              "affected_criteria": [
+                "Maintainability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "CQRS separation improves scalability for read‑heavy operations",
+              "affected_criteria": [
+                "Availability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Dedicated location service with geospatial index ensures fast queries",
+              "affected_criteria": [
+                "Availability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Strategy and rule engine enable flexible promotion handling",
+              "affected_criteria": [
+                "Business model and pricing flexibility"
+              ]
+            }
+          ],
+          "disadvantages": [
+            {
+              "description": "Monolithic core can become a performance bottleneck under heavy load",
+              "affected_criteria": [
+                "Availability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Single failure domain; monolith failure impacts entire system",
+              "affected_criteria": [
+                "Availability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Data duplication between monolith and external services may cause synchronization issues",
+              "affected_criteria": [
+                "Maintainability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Limited independent scaling; scaling requires entire monolith",
+              "affected_criteria": [
+                "Availability",
+                "Reliability"
+              ]
+            }
+          ],
+          "satisfaction_score": 72,
+          "satisfaction_level": "moderate",
+          "overall_rationale": "A2 meets order update and history requirements with a modular monolith approach, offering good usability and maintainability, though reliability may be constrained by the monolith’s scaling characteristics."
+        }
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "cluster_name": "Meal Discovery & Details",
+      "evaluations": [
+        {
+          "alternative_id": "A1",
+          "requirement_evaluations": [
+            {
+              "requirement_id": "RF5",
+              "status": "satisfied",
+              "rationale": "CQRS for Meal Discovery and dedicated Location Service with geospatial indexing enable efficient browsing, ingredient-based search, and per-location availability checks."
+            },
+            {
+              "requirement_id": "RF6",
+              "status": "satisfied",
+              "rationale": "Meal details are served through CQRS read models and Event Sourcing, providing comprehensive information such as ingredients, nutrition facts, ratings, and reviews."
+            }
+          ],
+          "quality_attribute_evaluations": [
+            {
+              "quality_attribute": "Usability",
+              "status": "satisfied",
+              "rationale": "Edge-cached location lookups and serverless functions reduce latency for browsing and location discovery, contributing to an intuitive user experience."
+            },
+            {
+              "quality_attribute": "Performance",
+              "status": "satisfied",
+              "rationale": "Independent microservices and edge caching allow scaling of hot paths, delivering fast response times for meal browsing, searching, and detail viewing."
+            },
+            {
+              "quality_attribute": "Availability",
+              "status": "satisfied",
+              "rationale": "High‑availability driver is met through redundant services, saga-based transaction handling, and event sourcing, ensuring reliable access."
+            },
+            {
+              "quality_attribute": "Scalability",
+              "status": "satisfied",
+              "rationale": "Microservices can be scaled independently, supporting growth in vendors, meals, locations, and users."
+            },
+            {
+              "quality_attribute": "Maintainability",
+              "status": "partially_satisfied",
+              "rationale": "Clear domain boundaries and CQRS improve modularity, but the large number of services and event streams increase operational complexity, potentially affecting maintainability."
+            }
+          ],
+          "driver_evaluations": [
+            {
+              "driver": "Multi-vendor and point-of-sale support",
+              "status": "satisfied",
+              "rationale": "Each vendor can be represented as a bounded context or service, and the modular microservice design supports multiple point-of-sale integrations."
+            },
+            {
+              "driver": "Integration with external mapping service",
+              "status": "satisfied",
+              "rationale": "Dedicated Location Service with geospatial index and edge caching ensures reliable, low-latency integration with external mapping providers."
+            },
+            {
+              "driver": "Scalability for growth",
+              "status": "satisfied",
+              "rationale": "Independent scaling of services enables handling increased numbers of vendors, meals, locations, and users without degradation."
+            },
+            {
+              "driver": "High availability and reliability",
+              "status": "satisfied",
+              "rationale": "Redundant services, saga coordination, and event sourcing provide high availability and reliable transaction handling."
+            }
+          ],
+          "advantages": [
+            {
+              "description": "Strong security and clear domain separation via JWT and DDD bounded contexts improve Maintainability and Availability.",
+              "affected_criteria": [
+                "Maintainability",
+                "Availability"
+              ]
+            },
+            {
+              "description": "CQRS and Event Sourcing enable scalable read models for meal browsing and detail views, enhancing Performance and Usability.",
+              "affected_criteria": [
+                "Performance",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Edge-cached Location Service with geospatial index ensures fast location queries, boosting Usability and Performance.",
+              "affected_criteria": [
+                "Usability",
+                "Performance"
+              ]
+            },
+            {
+              "description": "Strategy and Rule Engine patterns allow flexible promotion and pricing logic, supporting Maintainability.",
+              "affected_criteria": [
+                "Maintainability"
+              ]
+            }
+          ],
+          "disadvantages": [
+            {
+              "description": "High operational complexity from many services, event streams, and saga coordination increases Maintainability burden.",
+              "affected_criteria": [
+                "Maintainability",
+                "Scalability"
+              ]
+            },
+            {
+              "description": "Latency from inter-service calls may degrade browsing and search performance, affecting Performance and Usability.",
+              "affected_criteria": [
+                "Performance",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Eventual consistency can cause temporarily stale meal data, impacting Usability.",
+              "affected_criteria": [
+                "Usability"
+              ]
+            },
+            {
+              "description": "Higher infrastructure cost and operational overhead may limit Scalability and increase maintainability difficulty.",
+              "affected_criteria": [
+                "Scalability",
+                "Maintainability"
+              ]
+            }
+          ],
+          "satisfaction_score": 85,
+          "satisfaction_level": "high",
+          "overall_rationale": "The Secure Event-Driven Microservices architecture fully satisfies the Meal Discovery & Details concern: it meets browsing/search and detailed information requirements, delivers high usability and performance through edge-cached location services, and ensures strong availability and scalability. While complexity and eventual consistency introduce some maintainability and performance risks, the net satisfaction is high."
+        },
+        {
+          "alternative_id": "A2",
+          "requirement_evaluations": [
+            {
+              "requirement_id": "RF5",
+              "status": "satisfied",
+              "rationale": "CQRS for Meal Discovery and Repository for Meal Catalog enable efficient browsing, ingredient-based search, and per-location availability checks."
+            },
+            {
+              "requirement_id": "RF6",
+              "status": "satisfied",
+              "rationale": "Meal details are retrieved through CQRS read models and the Meal Catalog repository, providing ingredients, nutrition, ratings, and reviews."
+            }
+          ],
+          "quality_attribute_evaluations": [
+            {
+              "quality_attribute": "Usability",
+              "status": "satisfied",
+              "rationale": "Edge caching and serverless location lookup provide fast, responsive UI for browsing and location discovery, supporting high usability."
+            },
+            {
+              "quality_attribute": "Performance",
+              "status": "partially_satisfied",
+              "rationale": "The modular monolith can scale vertically, but the core may become a bottleneck under heavy load, limiting performance; caching mitigates but does not eliminate the risk."
+            },
+            {
+              "quality_attribute": "Availability",
+              "status": "satisfied",
+              "rationale": "High availability is achieved through redundant services and a well-defined modular architecture, ensuring continuous access."
+            },
+            {
+              "quality_attribute": "Scalability",
+              "status": "satisfied",
+              "rationale": "Selective use of microservices for high-throughput concerns and ability to scale the monolith horizontally support growth."
+            },
+            {
+              "quality_attribute": "Maintainability",
+              "status": "satisfied",
+              "rationale": "Clear CQRS separation, repository pattern, and well-defined service contracts facilitate modifications to user profiles, orders, promotions, and subscription plans."
+            }
+          ],
+          "driver_evaluations": [
+            {
+              "driver": "Multi-vendor and point-of-sale support",
+              "status": "satisfied",
+              "rationale": "Repository for Meal Catalog and modular design allow multiple vendors to list items and integrate with various POS systems."
+            },
+            {
+              "driver": "Integration with external mapping service",
+              "status": "satisfied",
+              "rationale": "Dedicated Location Service with geospatial index and edge caching ensures reliable integration with external mapping providers."
+            },
+            {
+              "driver": "Scalability for growth",
+              "status": "satisfied",
+              "rationale": "Scalability is provided by horizontal scaling of the monolith and targeted microservices, supporting increased load."
+            },
+            {
+              "driver": "High availability and reliability",
+              "status": "satisfied",
+              "rationale": "Redundant services and modular design reduce single points of failure, delivering high availability."
+            }
+          ],
+          "advantages": [
+            {
+              "description": "Modular monolith reduces operational complexity compared to full microservices, enhancing Maintainability.",
+              "affected_criteria": [
+                "Maintainability"
+              ]
+            },
+            {
+              "description": "CQRS separates read and write concerns, improving Performance for meal browsing and detail views.",
+              "affected_criteria": [
+                "Performance"
+              ]
+            },
+            {
+              "description": "JWT authentication provides strong security, supporting Availability and Maintainability.",
+              "affected_criteria": [
+                "Availability",
+                "Maintainability"
+              ]
+            },
+            {
+              "description": "Edge-cached Location Service with geospatial index ensures fast, reliable location queries, boosting Usability and Performance.",
+              "affected_criteria": [
+                "Usability",
+                "Performance"
+              ]
+            }
+          ],
+          "disadvantages": [
+            {
+              "description": "Monolithic core may become a performance bottleneck under heavy load, affecting Performance and Availability.",
+              "affected_criteria": [
+                "Performance",
+                "Availability"
+              ]
+            },
+            {
+              "description": "Data duplication between monolith and external services increases synchronization complexity and potential inconsistency, affecting Maintainability and correctness.",
+              "affected_criteria": [
+                "Maintainability"
+              ]
+            },
+            {
+              "description": "Limited microservice isolation means a monolith failure can impact all functionality, reducing Availability and fault tolerance.",
+              "affected_criteria": [
+                "Availability"
+              ]
+            },
+            {
+              "description": "Defining service contracts for location and promotion services adds operational overhead, affecting Maintainability.",
+              "affected_criteria": [
+                "Maintainability"
+              ]
+            }
+          ],
+          "satisfaction_score": 75,
+          "satisfaction_level": "moderate",
+          "overall_rationale": "The Modular Monolith with CQRS and External Services adequately addresses the Meal Discovery & Details concern, providing solid usability, availability, and scalability. However, the potential monolith performance bottleneck and data duplication raise maintainability and performance concerns, resulting in moderate overall satisfaction."
+        }
+      ]
+    },
+    {
+      "cluster_id": "C4",
+      "cluster_name": "Promotions & Subscription Management",
+      "evaluations": [
+        {
+          "alternative_id": "A1",
+          "requirement_evaluations": [
+            {
+              "requirement_id": "RF7",
+              "status": "satisfied",
+              "rationale": "The architecture provides a Strategy Pattern for pricing and promotion logic and a Rule Engine for configurable promotions, enabling users to browse promotions and coupons. CQRS read models allow efficient retrieval of promotion data."
+            },
+            {
+              "requirement_id": "RF8",
+              "status": "satisfied",
+              "rationale": "Subscription plans are modeled as bounded context entities with dedicated repositories and CQRS read models, allowing users to browse subscription options clearly."
+            }
+          ],
+          "quality_attribute_evaluations": [
+            {
+              "quality_attribute": "Usability",
+              "status": "partially_satisfied",
+              "rationale": "JWT authentication and clear domain boundaries aid usability, but navigating multiple microservices and potential eventual consistency may increase complexity for users."
+            },
+            {
+              "quality_attribute": "Performance",
+              "status": "partially_satisfied",
+              "rationale": "Cross‑service calls and eventual consistency can introduce latency for promotion browsing; however, edge caching and read model projections help maintain acceptable response times."
+            },
+            {
+              "quality_attribute": "Availability",
+              "status": "satisfied",
+              "rationale": "High availability is built in through independent services, replication, and edge caching, ensuring promotions and subscription data remain accessible."
+            },
+            {
+              "quality_attribute": "Maintainability",
+              "status": "satisfied",
+              "rationale": "Bounded contexts, CQRS, and event sourcing enable independent evolution of promotion and subscription services, supporting easy modifications."
+            },
+            {
+              "quality_attribute": "Security",
+              "status": "satisfied",
+              "rationale": "JWT/OAuth2 authentication, fine‑grained access control, and immutable event streams protect user credentials and health data."
+            }
+          ],
+          "driver_evaluations": [
+            {
+              "driver": "Business model and pricing flexibility",
+              "status": "satisfied",
+              "rationale": "Strategy and Rule Engine patterns allow dynamic definition of promotions, coupons, and subscription tiers without code changes, meeting business flexibility needs."
+            },
+            {
+              "driver": "Scalability for growth",
+              "status": "partially_satisfied",
+              "rationale": "Microservices can scale individually to handle growth, but added service complexity and inter‑service latency may limit overall scalability if not carefully managed."
+            }
+          ],
+          "advantages": [
+            {
+              "description": "Strong security and clear domain separation via DDD bounded contexts",
+              "affected_criteria": [
+                "Security",
+                "Maintainability"
+              ]
+            },
+            {
+              "description": "CQRS and Event Sourcing provide reliable, auditable data handling",
+              "affected_criteria": [
+                "Maintainability",
+                "Availability"
+              ]
+            },
+            {
+              "description": "Independent microservices enable targeted scaling of high‑throughput domains",
+              "affected_criteria": [
+                "Scalability for growth",
+                "Performance"
+              ]
+            },
+            {
+              "description": "Strategy and Rule Engine patterns support flexible promotion and subscription logic",
+              "affected_criteria": [
+                "Business model and pricing flexibility",
+                "RF7",
+                "RF8"
+              ]
+            },
+            {
+              "description": "Edge caching and serverless location lookup improve response times for location‑based promotion displays",
+              "affected_criteria": [
+                "Performance",
+                "Usability"
+              ]
+            }
+          ],
+          "disadvantages": [
+            {
+              "description": "High operational complexity and infrastructure cost",
+              "affected_criteria": [
+                "Maintainability",
+                "Cost"
+              ]
+            },
+            {
+              "description": "Latency and performance penalties when crossing service boundaries",
+              "affected_criteria": [
+                "Performance",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Eventual consistency may cause stale promotion data, affecting browsing experience",
+              "affected_criteria": [
+                "Usability",
+                "RF7"
+              ]
+            },
+            {
+              "description": "Need for robust testing and monitoring of distributed transactions",
+              "affected_criteria": [
+                "Maintainability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Complex saga coordination and compensation logic",
+              "affected_criteria": [
+                "Availability",
+                "Reliability"
+              ]
+            }
+          ],
+          "satisfaction_score": 85,
+          "satisfaction_level": "high",
+          "overall_rationale": "A1 scores high due to strong security, business flexibility, and scalability, but its operational complexity, latency, and eventual consistency risks slightly reduce usability and performance, leading to a high (85) satisfaction score."
+        },
+        {
+          "alternative_id": "A2",
+          "requirement_evaluations": [
+            {
+              "requirement_id": "RF7",
+              "status": "satisfied",
+              "rationale": "The modular monolith includes Strategy and Rule Engine patterns for promotions, and CQRS read models enable efficient browsing of coupons and promotions."
+            },
+            {
+              "requirement_id": "RF8",
+              "status": "satisfied",
+              "rationale": "Subscription plans are part of the monolith's domain model with clear repository access, allowing users to browse subscription options without hindrance."
+            }
+          ],
+          "quality_attribute_evaluations": [
+            {
+              "quality_attribute": "Usability",
+              "status": "satisfied",
+              "rationale": "JWT authentication and a single modular codebase simplify UI integration and reduce user learning curve."
+            },
+            {
+              "quality_attribute": "Performance",
+              "status": "satisfied",
+              "rationale": "CQRS separates read and write concerns, and edge caching with serverless lookups provide fast response times for promotion and subscription browsing."
+            },
+            {
+              "quality_attribute": "Availability",
+              "status": "satisfied",
+              "rationale": "High availability is achieved through redundant deployment of the monolith and supporting services, ensuring continuous access."
+            },
+            {
+              "quality_attribute": "Maintainability",
+              "status": "satisfied",
+              "rationale": "Clear CQRS boundaries, repository pattern, and modular promotion logic within the monolith facilitate easy modifications and maintenance."
+            },
+            {
+              "quality_attribute": "Security",
+              "status": "satisfied",
+              "rationale": "JWT/OAuth2 provides strong authentication and access control, protecting user credentials and sensitive data."
+            }
+          ],
+          "driver_evaluations": [
+            {
+              "driver": "Business model and pricing flexibility",
+              "status": "satisfied",
+              "rationale": "Strategy and Rule Engine patterns enable dynamic creation and modification of promotions and subscription plans, supporting business flexibility."
+            },
+            {
+              "driver": "Scalability for growth",
+              "status": "partially_satisfied",
+              "rationale": "The monolithic core can scale vertically, but heavy load may require scaling the entire service, potentially affecting overall performance; however, CQRS and external service delegation mitigate this."
+            }
+          ],
+          "advantages": [
+            {
+              "description": "Simpler deployment and lower operational overhead due to single monolith",
+              "affected_criteria": [
+                "Maintainability",
+                "Cost"
+              ]
+            },
+            {
+              "description": "CQRS improves read performance for promotion and subscription browsing",
+              "affected_criteria": [
+                "Performance",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Strategy and Rule Engine enable flexible promotion and subscription logic",
+              "affected_criteria": [
+                "Business model and pricing flexibility",
+                "RF7",
+                "RF8"
+              ]
+            },
+            {
+              "description": "Edge caching and serverless location lookup enhance response times",
+              "affected_criteria": [
+                "Performance",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Clear separation of concerns via CQRS and repository pattern",
+              "affected_criteria": [
+                "Maintainability"
+              ]
+            }
+          ],
+          "disadvantages": [
+            {
+              "description": "Monolithic core may become a performance bottleneck under heavy load",
+              "affected_criteria": [
+                "Performance",
+                "Availability"
+              ]
+            },
+            {
+              "description": "Data duplication between monolith and external services can cause synchronization issues",
+              "affected_criteria": [
+                "Maintainability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Limited fault isolation; a monolith failure impacts all functionality",
+              "affected_criteria": [
+                "Availability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Managing contracts for external services adds operational complexity",
+              "affected_criteria": [
+                "Maintainability",
+                "Operational overhead"
+              ]
+            }
+          ],
+          "satisfaction_score": 82,
+          "satisfaction_level": "high",
+          "overall_rationale": "A2 achieves high satisfaction with strong usability, performance, and maintainability, and good business flexibility, but its monolithic nature introduces potential scalability and fault‑isolation concerns, resulting in a high (82) satisfaction score."
+        }
+      ]
+    },
+    {
+      "cluster_id": "C5",
+      "cluster_name": "Pick-up Location Services",
+      "evaluations": [
+        {
+          "alternative_id": "A1",
+          "requirement_evaluations": [
+            {
+              "requirement_id": "RF9",
+              "status": "satisfied",
+              "rationale": "The alternative includes a dedicated location service with geospatial index, edge caching, and serverless lookup, enabling users to find pick‑up locations via a maps provider."
+            }
+          ],
+          "quality_attribute_evaluations": [
+            {
+              "quality_attribute": "Availability",
+              "status": "satisfied",
+              "rationale": "Edge caching/CDN and serverless functions provide fast, always‑available location lookups."
+            },
+            {
+              "quality_attribute": "Interoperability",
+              "status": "satisfied",
+              "rationale": "Dedicated location service integrates with external mapping service for real‑time location data."
+            },
+            {
+              "quality_attribute": "Usability",
+              "status": "partially_satisfied",
+              "rationale": "Complex microservice architecture may increase cognitive load for users, potentially reducing overall usability."
+            },
+            {
+              "quality_attribute": "Reliability",
+              "status": "partially_satisfied",
+              "rationale": "Eventual consistency from event sourcing can cause temporarily stale location data, impacting reliability."
+            }
+          ],
+          "driver_evaluations": [
+            {
+              "driver": "Integration with external mapping service",
+              "status": "satisfied",
+              "rationale": "The dedicated location service is built to consume external mapping APIs, meeting the integration driver."
+            },
+            {
+              "driver": "High availability and reliability",
+              "status": "partially_satisfied",
+              "rationale": "Microservices improve fault isolation, but eventual consistency and cross‑service latency introduce reliability concerns."
+            },
+            {
+              "driver": "Scalability for growth",
+              "status": "satisfied",
+              "rationale": "Independent microservices can scale horizontally to accommodate more users, locations, and vendors."
+            },
+            {
+              "driver": "Multi-vendor and point-of-sale support",
+              "status": "satisfied",
+              "rationale": "A microservice‑based architecture allows each vendor to expose its own location endpoints, supporting multiple pick‑up points."
+            }
+          ],
+          "advantages": [
+            {
+              "description": "Edge‑cached location lookups reduce latency and improve availability.",
+              "affected_criteria": [
+                "Availability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Dedicated location service with geospatial index ensures accurate and fast location queries.",
+              "affected_criteria": [
+                "Interoperability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Serverless function‑based lookup enables automatic scaling for peak demand.",
+              "affected_criteria": [
+                "Scalability",
+                "Availability"
+              ]
+            },
+            {
+              "description": "Event‑driven architecture supports resilient transaction handling via sagas.",
+              "affected_criteria": [
+                "Reliability"
+              ]
+            }
+          ],
+          "disadvantages": [
+            {
+              "description": "Higher operational complexity due to many services, event streams, and saga coordination.",
+              "affected_criteria": [
+                "Usability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Potential latency and performance issues when crossing service boundaries.",
+              "affected_criteria": [
+                "Usability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Eventual consistency may cause temporarily stale location data, requiring UI handling.",
+              "affected_criteria": [
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Increased infrastructure cost for running multiple services and maintaining event stores.",
+              "affected_criteria": [
+                "Scalability"
+              ]
+            }
+          ],
+          "satisfaction_score": 78,
+          "satisfaction_level": "moderate",
+          "overall_rationale": "Alternative A1 strongly satisfies the core requirement (RF9) and most quality attributes and drivers, but its complexity and eventual consistency reduce usability and reliability, leading to a moderate overall satisfaction."
+        },
+        {
+          "alternative_id": "A2",
+          "requirement_evaluations": [
+            {
+              "requirement_id": "RF9",
+              "status": "satisfied",
+              "rationale": "The alternative includes a dedicated location service with geospatial index, edge caching, and serverless lookup, enabling users to find pick‑up locations via a maps provider."
+            }
+          ],
+          "quality_attribute_evaluations": [
+            {
+              "quality_attribute": "Availability",
+              "status": "satisfied",
+              "rationale": "Edge caching and serverless functions ensure location lookups remain available under varying load."
+            },
+            {
+              "quality_attribute": "Interoperability",
+              "status": "satisfied",
+              "rationale": "Integration with external mapping service is provided through the dedicated location service."
+            },
+            {
+              "quality_attribute": "Usability",
+              "status": "satisfied",
+              "rationale": "Modular monolith architecture simplifies the user experience, offering a more intuitive interface for location discovery."
+            },
+            {
+              "quality_attribute": "Reliability",
+              "status": "satisfied",
+              "rationale": "CQRS separation and monolithic transaction handling provide reliable order and location processing."
+            }
+          ],
+          "driver_evaluations": [
+            {
+              "driver": "Integration with external mapping service",
+              "status": "satisfied",
+              "rationale": "Dedicated location service with geospatial index directly leverages external mapping APIs."
+            },
+            {
+              "driver": "High availability and reliability",
+              "status": "satisfied",
+              "rationale": "The modular monolith, together with a separate location service, offers high availability and reliable processing."
+            },
+            {
+              "driver": "Scalability for growth",
+              "status": "partially_satisfied",
+              "rationale": "While the location service can scale independently, the monolithic core may become a bottleneck as the system grows."
+            },
+            {
+              "driver": "Multi-vendor and point-of-sale support",
+              "status": "satisfied",
+              "rationale": "The architecture supports multiple vendors through the location service and modular design."
+            }
+          ],
+          "advantages": [
+            {
+              "description": "Modular monolith reduces operational complexity compared to a full microservice ecosystem.",
+              "affected_criteria": [
+                "Usability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "CQRS provides clear separation of read and write models, improving maintainability.",
+              "affected_criteria": [
+                "Maintainability"
+              ]
+            },
+            {
+              "description": "Edge caching and serverless lookup ensure fast, reliable location queries.",
+              "affected_criteria": [
+                "Availability",
+                "Usability"
+              ]
+            },
+            {
+              "description": "Strategy and rule engine patterns enable flexible promotion and pricing handling.",
+              "affected_criteria": [
+                "Business model and pricing flexibility"
+              ]
+            }
+          ],
+          "disadvantages": [
+            {
+              "description": "The monolithic core may become a performance bottleneck under heavy load, requiring scaling of the entire service.",
+              "affected_criteria": [
+                "Scalability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Data duplication between the monolith and external services can increase synchronization complexity.",
+              "affected_criteria": [
+                "Interoperability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Limited microservice isolation may reduce fault tolerance; a monolith failure impacts all functionality.",
+              "affected_criteria": [
+                "Availability",
+                "Reliability"
+              ]
+            },
+            {
+              "description": "Defining clear service contracts for the location and promotion services adds operational overhead.",
+              "affected_criteria": [
+                "Usability",
+                "Reliability"
+              ]
+            }
+          ],
+          "satisfaction_score": 85,
+          "satisfaction_level": "high",
+          "overall_rationale": "Alternative A2 fulfills the core requirement and most quality attributes and drivers with high satisfaction, though scalability of the monolithic core is a concern. Its balanced trade‑offs result in a high overall satisfaction score."
+        }
+      ]
+    }
+  ]
+}

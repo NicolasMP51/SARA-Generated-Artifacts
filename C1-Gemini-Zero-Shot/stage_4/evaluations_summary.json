@@ -1,0 +1,16 @@
+{
+  "summary": [
+    {
+      "alternative_id": "A1",
+      "name": "Security-First Monolithic Gateway Approach",
+      "description": "A centralized approach using an API Gateway as the primary security and routing node, with tightly integrated identity and secure data storage.",
+      "satisfaction_score": 65.0
+    },
+    {
+      "alternative_id": "A2",
+      "name": "Performance-Oriented Micro-Gateway Approach",
+      "description": "A distributed approach using an API Gateway to handle high-traffic routing and load balancing, leveraging CQRS to optimize read and write operations separately.",
+      "satisfaction_score": 71.66666666666667
+    }
+  ]
+}

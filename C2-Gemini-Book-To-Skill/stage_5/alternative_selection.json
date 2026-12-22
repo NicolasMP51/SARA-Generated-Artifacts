@@ -1,0 +1,25 @@
+{
+  "alternative_id": "A1",
+  "name": "Secure Microservices Mesh",
+  "description": "A robust, highly scalable microservices architecture relying on a dedicated API Gateway for all external traffic and a centralized IdP for identity management. Data is strictly encapsulated in bounded contexts, particularly for user sensitive information.",
+  "selected_patterns": [
+    "Service-Oriented Architecture (Microservices)",
+    "API Gateway",
+    "Identity Provider (IdP) / Centralized Authentication Service",
+    "Data Encapsulation / User Profile Service"
+  ],
+  "addressed_drivers": [
+    "Availability and High-Traffic Readiness",
+    "Security and Privacy of User Data",
+    "Personalization and Recommendation Engine"
+  ],
+  "rationale": "This alternative prioritizes scalability and security. By separating concerns into dedicated services and controlling all access via a gateway and centralized auth, it directly addresses the high-traffic needs and stringent security requirements for user data.",
+  "assumptions": [
+    "Development team has sufficient maturity to manage microservices infrastructure (deployment, monitoring, tracing).",
+    "The system traffic levels justify the overhead of managing a microservices mesh."
+  ],
+  "limitations": [
+    "Higher operational complexity compared to monolithic approaches.",
+    "Increased latency due to inter-service communication."
+  ]
+}

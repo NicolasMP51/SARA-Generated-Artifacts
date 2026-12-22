@@ -1,0 +1,38 @@
+graph TD
+    Client((User Web/App))
+    API_Gateway[API Gateway]
+    
+    subgraph Identity_Management
+        IdP[Identity Provider]
+    end
+    
+    subgraph Services
+        User_Service[User Profile Service]
+        Order_Service[Order Service]
+        Catalog_Service[Catalog & Meal Service]
+        Recommendation_Service[Recommendation Engine]
+    end
+    
+    subgraph External
+        Maps[Maps Provider]
+    end
+    
+    Client -->|HTTPS| API_Gateway
+    
+    API_Gateway -->|Auth/Token Validation| IdP
+    
+    API_Gateway -->|Routes| User_Service
+    API_Gateway -->|Routes| Order_Service
+    API_Gateway -->|Routes| Catalog_Service
+    API_Gateway -->|Routes| Recommendation_Service
+    
+    User_Service -->|Stores Sensitive Data| User_DB[(User DB)]
+    Order_Service -->|Manages| Order_DB[(Order DB)]
+    Catalog_Service -->|Query| Catalog_DB[(Catalog DB)]
+    
+    Order_Service -->|Fetch Context| User_Service
+    Recommendation_Service -->|Analyze| Order_DB
+    Recommendation_Service -->|Fetch Context| User_Service
+    Recommendation_Service -->|Suggest| Catalog_Service
+    
+    API_Gateway -->|Maps Integration| Maps

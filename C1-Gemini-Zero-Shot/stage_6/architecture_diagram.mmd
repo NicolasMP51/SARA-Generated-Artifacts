@@ -1,0 +1,33 @@
+graph TD
+    User((User))
+
+    subgraph "API Gateway"
+        Gateway[API Gateway]
+    end
+
+    subgraph "Write Side (Command)"
+        CommandService[Command Service]
+        WriteDB[(Write Store)]
+    end
+
+    subgraph "Read Side (Query)"
+        QueryService[Query Service]
+        ReadDB[(Read Store)]
+    end
+
+    subgraph "External Services"
+        MapProvider[Maps Provider]
+    end
+
+    User -->|Auth, Orders, Profile Updates| Gateway
+    User -->|Browse, Search, View Details| Gateway
+
+    Gateway -->|Commands| CommandService
+    CommandService --> WriteDB
+
+    Gateway -->|Queries| QueryService
+    QueryService --> ReadDB
+    
+    Gateway -->|Location Data| MapProvider
+
+    WriteDB -.->|Sync/Event| ReadDB

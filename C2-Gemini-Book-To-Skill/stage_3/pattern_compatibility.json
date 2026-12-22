@@ -1,0 +1,47 @@
+{
+  "compatibility_analysis": [
+    {
+      "patterns": [
+        "Identity Provider (IdP) / Centralized Authentication Service",
+        "Security Gateway / API Gateway"
+      ],
+      "relationship": "complementary",
+      "rationale": "The API Gateway delegates the heavy lifting of authentication token verification and user session management to the IdP. Together they enforce the Security driver requirements for authentication and session management without burdening individual domain services.",
+      "conditions": [
+        "API Gateway must support standard protocols like OIDC/OAuth2 to integrate seamlessly with the chosen IdP."
+      ],
+      "affected_drivers": [
+        "Security and Privacy of User Data"
+      ]
+    },
+    {
+      "patterns": [
+        "Service-Oriented Architecture (Microservices)",
+        "API Gateway"
+      ],
+      "relationship": "complementary",
+      "rationale": "The API Gateway serves as the entry point for the microservices architecture, providing a clean separation between the external API contract and the internal service mesh. It hides internal service complexity (e.g., service discovery, individual service endpoints) from the client.",
+      "conditions": [
+        "Gateway must handle service routing, load balancing, and aggregation to be effective in a microservices environment."
+      ],
+      "affected_drivers": [
+        "Availability and High-Traffic Readiness"
+      ]
+    },
+    {
+      "patterns": [
+        "Data Encapsulation / User Profile Service",
+        "Identity Provider (IdP) / Centralized Authentication Service"
+      ],
+      "relationship": "complementary",
+      "rationale": "The IdP manages the authentication state (who the user is), while the User Profile Service manages the user domain context (what the user's preferences, health data, and dietary restrictions are). These are separate concerns that often work in tandem during user-session-aware requests.",
+      "conditions": [
+        "Requires consistent user identification mapping (e.g., user ID) across both systems."
+      ],
+      "affected_drivers": [
+        "Security and Privacy of User Data",
+        "Personalization and Recommendation Engine"
+      ]
+    }
+  ]
+}

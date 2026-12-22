@@ -1,0 +1,16 @@
+{
+  "stage_number": 3,
+  "output_tokens": 18448,
+  "input_tokens": 205337,
+  "stage_name": "stage3-solution_design",
+  "cluster_count": null,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "ended_at": "2026-12-14T23:58:07.672043+00:00",
+  "token_usage_available": true,
+  "total_tokens": 223785,
+  "status": "success",
+  "started_at": "2026-12-14T23:54:29.244650+00:00",
+  "error_type": null,
+  "duration_ms": 218427,
+  "execution_id": "fb8f3ae2-5ea9-4cbb-a306-079a10990b87"
+}

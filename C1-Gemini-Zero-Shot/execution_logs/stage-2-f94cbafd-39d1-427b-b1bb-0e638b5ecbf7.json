@@ -1,0 +1,16 @@
+{
+  "stage_number": 2,
+  "output_tokens": 2977,
+  "input_tokens": 75120,
+  "stage_name": "stage2-pattern_exploration",
+  "cluster_count": 3,
+  "status": "success",
+  "ended_at": "2026-12-11T14:49:02.088612+00:00",
+  "token_usage_available": true,
+  "total_tokens": 78097,
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-11T14:48:33.707366+00:00",
+  "error_type": null,
+  "duration_ms": 28381,
+  "execution_id": "f94cbafd-39d1-427b-b1bb-0e638b5ecbf7"
+}

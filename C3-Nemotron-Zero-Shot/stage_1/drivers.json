@@ -1,0 +1,72 @@
+{
+  "drivers": [
+    {
+      "name": "Multi-vendor and point-of-sale support",
+      "description": "The system must enable multiple food vendors to list items and allow users to purchase and pick up orders at various physical locations.",
+      "driver_type": "functional_requirement",
+      "priority": "high",
+      "source_requirement_ids": ["RF5", "RF9"],
+      "supporting_evidence": [
+        "RF5: browse meal options and check meal availability per location",
+        "RF9: find pick-up locations using maps provider"
+      ]
+    },
+    {
+      "name": "Security and privacy of user data",
+      "description": "User credentials, personal health information, and dietary data must be protected from unauthorized access and comply with privacy expectations.",
+      "driver_type": "constraint",
+      "priority": "high",
+      "source_requirement_ids": ["RF1", "RF2"],
+      "supporting_evidence": [
+        "RF1: user registration and authentication",
+        "RF2: profile updates including health and dietary information"
+      ]
+    },
+    {
+      "name": "Integration with external mapping service",
+      "description": "Location search and pick-up point discovery rely on an external maps provider (e.g., Google Maps).",
+      "driver_type": "integration_concern",
+      "priority": "medium",
+      "source_requirement_ids": ["RF9"],
+      "supporting_evidence": [
+        "RF9: user wants to find pick-up locations using a maps provider"
+      ]
+    },
+    {
+      "name": "High availability and reliability",
+      "description": "Order processing, meal availability checks, and location lookups must be highly available and reliable to support continuous user access.",
+      "driver_type": "constraint",
+      "priority": "high",
+      "source_requirement_ids": ["RF3", "RF4", "RF5", "RF9"],
+      "supporting_evidence": [
+        "RF3: ability to update a meal order",
+        "RF4: view order history",
+        "RF5: check meal availability per location",
+        "RF9: find pick-up locations"
+      ]
+    },
+    {
+      "name": "Scalability for growth",
+      "description": "The architecture should accommodate increasing numbers of users, meals, vendors, and locations without performance degradation.",
+      "driver_type": "technical_concern",
+      "priority": "medium",
+      "source_requirement_ids": ["RF5", "RF9"],
+      "supporting_evidence": [
+        "RF5: browse and search meal options across multiple vendors and locations",
+        "RF9: locate pick-up points across a growing network"
+      ]
+    },
+    {
+      "name": "Business model and pricing flexibility",
+      "description": "The system must support affordable meal pricing, promotions, coupons, and subscription plans to meet business goals.",
+      "driver_type": "business_concern",
+      "priority": "high",
+      "source_requirement_ids": ["RF1", "RF7", "RF8"],
+      "supporting_evidence": [
+        "RF1: user registration enables access to promotions and subscriptions",
+        "RF7: browse promotions and coupons",
+        "RF8: browse subscription plans"
+      ]
+    }
+  ]
+}

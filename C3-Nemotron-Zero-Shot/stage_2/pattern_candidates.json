@@ -1,0 +1,543 @@
+{
+  "pattern_candidates": [
+    {
+      "cluster_id": "C1",
+      "pattern_name": "Token-Based Authentication (JWT) with OAuth2",
+      "description": "Leverage an OAuth2/OpenID Connect provider to issue JWT tokens for user authentication and authorization, enabling stateless, scalable, and standards‑compliant authentication.",
+      "source_requirement_ids": [
+        "RF1",
+        "RF2"
+      ],
+      "source_quality_attribute_names": [
+        "Security",
+        "Privacy",
+        "Usability"
+      ],
+      "source_driver_names": [
+        "Security and privacy of user data",
+        "Business model and pricing flexibility"
+      ],
+      "rationale": "RF1 requires self‑registration and password authentication; JWT/OAuth2 provides a secure, standardized way to handle credentials and tokens. The token approach reduces password handling risk, supports easy integration with mobile/web clients (usability), and can be extended to support future single sign‑on or multi‑tenant vendor scenarios (business model flexibility). The pattern directly addresses security and privacy by avoiding storage of raw passwords and enabling token expiration.",
+      "limitations": [
+        "Requires integration with an identity provider or custom OAuth2 server; additional complexity in token validation and refresh handling; may need extra configuration for GDPR compliance."
+      ]
+    },
+    {
+      "cluster_id": "C1",
+      "pattern_name": "Repository Pattern for User Persistence",
+      "description": "Encapsulate data access for User aggregates behind a repository interface, promoting separation of concerns and maintainability.",
+      "source_requirement_ids": [
+        "RF2"
+      ],
+      "source_quality_attribute_names": [
+        "Maintainability",
+        "Security"
+      ],
+      "source_driver_names": [
+        "Security and privacy of user data"
+      ],
+      "rationale": "RF2 requires profile updates; a repository abstracts persistence, allowing changes to storage (SQL, NoSQL, encrypted storage) without affecting business logic. Centralizing data access improves security (audit, encryption) and maintainability.",
+      "limitations": [
+        "Adds indirection; may introduce performance overhead if not optimized; requires disciplined usage to avoid leaking repository details."
+      ]
+    },
+    {
+      "cluster_id": "C1",
+      "pattern_name": "CQRS (Command Query Responsibility Segregation) for User Management",
+      "description": "Separate command operations (create, update, delete) from query operations (read profile) to optimize scalability, auditability, and maintainability.",
+      "source_requirement_ids": [
+        "RF1",
+        "RF2"
+      ],
+      "source_quality_attribute_names": [
+        "Maintainability",
+        "Security",
+        "Usability"
+      ],
+      "source_driver_names": [
+        "Security and privacy of user data",
+        "Business model and pricing flexibility"
+      ],
+      "rationale": "RF1 and RF2 involve both writing (registration, profile edit) and reading (profile view). CQRS allows distinct models for write and read, enabling optimized APIs, easier auditing for security, and independent scaling. It supports future extensions like event sourcing for audit trails, aligning with privacy and business flexibility.",
+      "limitations": [
+        "Increases system complexity; requires maintaining two models and ensuring consistency; may introduce eventual consistency concerns."
+      ]
+    },
+    {
+      "cluster_id": "C1",
+      "pattern_name": "User Service Bounded Context (Domain‑Driven Design)",
+      "description": "Encapsulate user management within a dedicated bounded context, exposing a well‑defined API (e.g., REST or gRPC) and isolating user data from other domains (e.g., inventory, ordering).",
+      "source_requirement_ids": [
+        "RF1",
+        "RF2"
+      ],
+      "source_quality_attribute_names": [
+        "Maintainability",
+        "Security",
+        "Usability"
+      ],
+      "source_driver_names": [
+        "Security and privacy of user data",
+        "Business model and pricing flexibility"
+      ],
+      "rationale": "By creating a separate User Service, the team can evolve user logic independently, enforce invariants, and enforce security boundaries. This aligns with DDD principles, improves maintainability, and allows the service to be secured (e.g., via OAuth2) while supporting multiple vendors and future pricing models.",
+      "limitations": [
+        "Introduces inter‑service communication overhead; requires careful API design and versioning; may duplicate data if other contexts need user info."
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "CQRS (Command Query Responsibility Segregation)",
+      "description": "Separates read and write operations for order data into distinct models, allowing independent scaling and optimized handling of order updates versus order history queries.",
+      "source_requirement_ids": [
+        "RF3",
+        "RF4"
+      ],
+      "source_quality_attribute_names": [
+        "Reliability",
+        "Availability",
+        "Usability",
+        "Maintainability"
+      ],
+      "source_driver_names": [
+        "High availability and reliability",
+        "Business model and pricing flexibility"
+      ],
+      "rationale": "RF3 requires updating an order (write) while RF4 requires viewing order history (read). CQRS isolates these concerns, enabling separate data stores and pipelines, which improves reliability and availability. The separation supports maintainability and aligns with business flexibility for promotions and pricing.",
+      "limitations": [
+        "Increased complexity due to dual models",
+        "Potential eventual consistency between read and write models",
+        "Requires careful event propagation design"
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "Event Sourcing",
+      "description": "Persists all changes to order state as immutable events, providing a reliable audit trail and enabling replay for reconstruction and compensating actions.",
+      "source_requirement_ids": [
+        "RF3",
+        "RF4"
+      ],
+      "source_quality_attribute_names": [
+        "Reliability",
+        "Security",
+        "Privacy",
+        "Maintainability"
+      ],
+      "source_driver_names": [
+        "High availability and reliability",
+        "Security and privacy of user data"
+      ],
+      "rationale": "Event sourcing ensures that order updates are reliably recorded, supporting RF3. The immutable event log aids auditability for security and privacy compliance, and provides a clear history for order history queries (RF4). It enhances maintainability by decoupling state changes from storage.",
+      "limitations": [
+        "Complexity in handling snapshots and replay",
+        "Higher storage overhead",
+        "Requires careful event versioning and processing pipelines"
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "Saga Pattern (Distributed Transaction Management)",
+      "description": "Manages multi‑step order workflows (e.g., inventory reservation, payment processing) through a series of local transactions and compensating actions, ensuring data consistency across services.",
+      "source_requirement_ids": [
+        "RF3"
+      ],
+      "source_quality_attribute_names": [
+        "Reliability",
+        "Availability"
+      ],
+      "source_driver_names": [
+        "High availability and reliability",
+        "Business model and pricing flexibility"
+      ],
+      "rationale": "RF3 (update order) may involve multiple steps (checking item availability, reserving stock, processing payment). Saga pattern coordinates these steps with local transactions, improving reliability and availability while allowing flexible pricing and promotions.",
+      "limitations": [
+        "Complexity in orchestrating sagas",
+        "Potential performance overhead",
+        "Need for compensation logic"
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "Microservices Architecture",
+      "description": "Decomposes order management into separate services (e.g., Order Service, Catalog Service, Location Service), each owning its data and operating independently.",
+      "source_requirement_ids": [
+        "RF3",
+        "RF4"
+      ],
+      "source_quality_attribute_names": [
+        "Reliability",
+        "Availability",
+        "Usability",
+        "Maintainability",
+        "Security",
+        "Privacy"
+      ],
+      "source_driver_names": [
+        "High availability and reliability",
+        "Security and privacy of user data",
+        "Business model and pricing flexibility"
+      ],
+      "rationale": "Decomposing order management into microservices enables high availability (each service can be independently deployed and scaled) and reliability (failure isolation). It supports maintainability (independent modifications) and security/privacy (service boundaries). Business flexibility is achieved through independent vendor integration.",
+      "limitations": [
+        "Increased operational complexity",
+        "Network latency and consistency challenges",
+        "Higher infrastructure cost"
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "pattern_name": "Domain-Driven Design (DDD) Bounded Context",
+      "description": "Defines a separate bounded context for order management, encapsulating order aggregates, invariants, and interactions with other contexts (catalog, user, location).",
+      "source_requirement_ids": [
+        "RF3",
+        "RF4"
+      ],
+      "source_quality_attribute_names": [
+        "Maintainability",
+        "Usability",
+        "Reliability"
+      ],
+      "source_driver_names": [
+        "Business model and pricing flexibility",
+        "High availability and reliability"
+      ],
+      "rationale": "DDD isolates the order domain, making the system easier to modify (maintainability) and reason about (usability). Clear domain boundaries improve reliability by limiting impact of changes, and support business flexibility for vendor offerings and pricing.",
+      "limitations": [
+        "Requires deep domain understanding",
+        "Potential overhead in defining contexts and boundaries"
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "pattern_name": "Repository Pattern for Meal Catalog",
+      "description": "A repository abstraction that encapsulates data access for meal entities, providing consistent mechanisms for browsing, searching, and retrieving meal details across vendors and locations.",
+      "source_requirement_ids": [
+        "RF5",
+        "RF6"
+      ],
+      "source_quality_attribute_names": [
+        "Usability",
+        "Performance",
+        "Maintainability"
+      ],
+      "source_driver_names": [
+        "Integration with external mapping service"
+      ],
+      "rationale": "The repository pattern abstracts data access, making browsing and detail views intuitive and performant while simplifying maintenance of data access logic as the system evolves.",
+      "limitations": [
+        "Adds an extra layer of indirection which may introduce latency if not optimized",
+        "May require additional caching strategies to meet high-performance requirements"
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "pattern_name": "CQRS for Meal Discovery",
+      "description": "Separate read and write models: a query model optimized for browsing and searching meals, and a command model for ordering and updating meal availability.",
+      "source_requirement_ids": [
+        "RF5",
+        "RF6"
+      ],
+      "source_quality_attribute_names": [
+        "Performance",
+        "Scalability",
+        "Availability"
+      ],
+      "source_driver_names": [
+        "Scalability for growth",
+        "High availability and reliability"
+      ],
+      "rationale": "CQRS enables optimized data access paths for read‑heavy operations, improving response times and supporting the system's scalability and availability goals.",
+      "limitations": [
+        "Increases architectural complexity and requires careful consistency management between read and write models"
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "pattern_name": "Microservices for Vendor and Location Management",
+      "description": "Structure the system as loosely coupled microservices, each owning a bounded context such as vendor catalog, location services, and meal discovery.",
+      "source_requirement_ids": [
+        "RF5",
+        "RF6",
+        "Multi-vendor support"
+      ],
+      "source_quality_attribute_names": [
+        "Scalability",
+        "Maintainability",
+        "Availability"
+      ],
+      "source_driver_names": [
+        "Multi-vendor and point-of-sale support",
+        "Integration with external mapping service",
+        "Scalability for growth",
+        "High availability and reliability"
+      ],
+      "rationale": "Microservices allow independent scaling of vendor catalogs and location services, improve fault isolation, and facilitate adding new vendors without impacting other components.",
+      "limitations": [
+        "Introduces operational overhead and inter‑service latency",
+        "Requires robust service discovery, orchestration, and cross‑service consistency handling"
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "pattern_name": "Event‑Driven Architecture for Meal Availability",
+      "description": "Use domain events to propagate changes in meal availability, vendor updates, and location data, enabling asynchronous processing and decoupled services.",
+      "source_requirement_ids": [
+        "RF5",
+        "RF6",
+        "Multi-vendor support"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Scalability",
+        "Reliability"
+      ],
+      "source_driver_names": [
+        "High availability and reliability",
+        "Scalability for growth",
+        "Integration with external mapping service"
+      ],
+      "rationale": "Event‑driven communication ensures that meal availability information is consistently updated across services, supporting real‑time browsing and reliable pick‑up point discovery.",
+      "limitations": [
+        "Potential for eventual consistency leading to temporarily stale data",
+        "Adds complexity in event modeling, handling, and ordering"
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "pattern_name": "Hexagonal Architecture for External Integration",
+      "description": "Isolate external concerns (e.g., mapping service, vendor APIs) behind ports, keeping the core domain independent and testable.",
+      "source_requirement_ids": [
+        "RF5",
+        "RF6",
+        "Integration with external mapping service"
+      ],
+      "source_quality_attribute_names": [
+        "Maintainability",
+        "Usability"
+      ],
+      "source_driver_names": [
+        "Integration with external mapping service",
+        "Multi-vendor support"
+      ],
+      "rationale": "The hexagonal pattern provides clear contracts for external services, enhancing maintainability and enabling easier substitution or mocking for testing and evolution.",
+      "limitations": [
+        "Requires careful mapping of domain concepts to external models, increasing design effort",
+        "May introduce additional latency if adapters are not optimized"
+      ]
+    },
+    {
+      "cluster_id": "C4",
+      "pattern_name": "Strategy Pattern for Pricing and Promotion Logic",
+      "description": "Encapsulates interchangeable pricing and promotion algorithms that can be selected at runtime, allowing flexible handling of coupons, discounts, and subscription pricing.",
+      "source_requirement_ids": [
+        "RF7",
+        "RF8"
+      ],
+      "source_quality_attribute_names": [
+        "Usability",
+        "Maintainability",
+        "Security"
+      ],
+      "source_driver_names": [
+        "Business model and pricing flexibility",
+        "Scalability for growth"
+      ],
+      "rationale": "The Strategy pattern lets the system vary pricing rules without changing core order processing code, supporting diverse promotion types and subscription tiers while keeping the UI intuitive and the codebase maintainable.",
+      "limitations": [
+        "Requires a clear UI to select or configure strategies",
+        "Potential overhead if many strategies are needed"
+      ]
+    },
+    {
+      "cluster_id": "C4",
+      "pattern_name": "Microservices Architecture with Dedicated Promotions and Subscription Services",
+      "description": "Decomposes the system into independent services focused on promotions, coupons, and subscription management, communicating via lightweight protocols.",
+      "source_requirement_ids": [
+        "RF7",
+        "RF8"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Performance",
+        "Maintainability",
+        "Security"
+      ],
+      "source_driver_names": [
+        "Scalability for growth",
+        "Business model and pricing flexibility"
+      ],
+      "rationale": "Isolating promotions and subscriptions into separate services improves scalability, availability, and allows independent deployment cycles, aligning with the need for flexible pricing and rapid growth.",
+      "limitations": [
+        "Increases system complexity and inter-service communication concerns",
+        "Requires robust service discovery and governance"
+      ]
+    },
+    {
+      "cluster_id": "C4",
+      "pattern_name": "Rule Engine for Configurable Promotion Logic",
+      "description": "Uses a rule engine (e.g., Drools, custom DSL) to define promotion and subscription rules in a declarative manner, enabling non‑technical staff to adjust offers.",
+      "source_requirement_ids": [
+        "RF7",
+        "RF8"
+      ],
+      "source_quality_attribute_names": [
+        "Maintainability",
+        "Usability",
+        "Security"
+      ],
+      "source_driver_names": [
+        "Business model and pricing flexibility",
+        "Scalability for growth"
+      ],
+      "rationale": "A rule engine decouples promotion definitions from code, supporting frequent changes to pricing and subscription plans while maintaining security and ease of use.",
+      "limitations": [
+        "Learning curve for rule authoring",
+        "Potential performance impact if rule evaluation is heavy"
+      ]
+    },
+    {
+      "cluster_id": "C4",
+      "pattern_name": "Decorator Pattern for Order‑Level Promotional Enhancements",
+      "description": "Adds promotional discounts or subscription benefits to orders via a decorator structure, allowing combinations of multiple promotions and subscription perks.",
+      "source_requirement_ids": [
+        "RF7",
+        "RF8"
+      ],
+      "source_quality_attribute_names": [
+        "Usability",
+        "Maintainability"
+      ],
+      "source_driver_names": [
+        "Business model and pricing flexibility"
+      ],
+      "rationale": "The Decorator pattern provides a flexible way to compose various discount and subscription effects on an order, supporting intuitive user experiences and easy extension of promotion features.",
+      "limitations": [
+        "Can lead to many decorator combinations, requiring careful UI design to avoid confusion",
+        "May complicate order state management"
+      ]
+    },
+    {
+      "cluster_id": "C5",
+      "pattern_name": "External Mapping Service Integration Pattern",
+      "description": "Leverage a third‑party mapping provider (e.g., Google Maps) via its API to perform geocoding, reverse‑geocoding, and map tiles, enabling users to search for and locate pick‑up points.",
+      "source_requirement_ids": [
+        "RF9"
+      ],
+      "source_quality_attribute_names": [
+        "Interoperability",
+        "Usability",
+        "Availability"
+      ],
+      "source_driver_names": [
+        "Integration with external mapping service"
+      ],
+      "rationale": "Requirement RF9 explicitly calls for using a maps provider to find pick‑up locations. Direct integration satisfies interoperability, enhances usability through familiar map UI, and aligns with availability expectations from the provider’s SLA.",
+      "limitations": [
+        "Dependency on external service uptime and cost",
+        "Potential latency and rate‑limit constraints",
+        "Privacy and data residency considerations"
+      ]
+    },
+    {
+      "cluster_id": "C5",
+      "pattern_name": "Dedicated Location Service with Geospatial Index",
+      "description": "Implement a micro‑service that encapsulates location data (vendor and pick‑up points) and uses a spatial database or in‑memory geospatial index to answer proximity and availability queries efficiently.",
+      "source_requirement_ids": [
+        "RF9"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Reliability",
+        "Scalability",
+        "Usability"
+      ],
+      "source_driver_names": [
+        "High availability and reliability",
+        "Scalability for growth",
+        "Multi‑vendor and point‑of‑sale support"
+      ],
+      "rationale": "Provides a single source of truth for location data, enabling fast, reliable lookup (RF9) while supporting high availability, scalability, and usability as the number of vendors and locations grows.",
+      "limitations": [
+        "Maintenance of spatial data and synchronization with vendor updates",
+        "Additional infrastructure for the geospatial store",
+        "Complexity in query optimization for large datasets"
+      ]
+    },
+    {
+      "cluster_id": "C5",
+      "pattern_name": "CQRS with Read‑Optimized Location Query Model",
+      "description": "Separate command (write) side for updating location/vendor data from a query (read) side that serves location lookup requests via a cache‑optimized view (e.g., Redis or Elasticsearch).",
+      "source_requirement_ids": [
+        "RF9"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Reliability",
+        "Scalability",
+        "Usability"
+      ],
+      "source_driver_names": [
+        "High availability and reliability",
+        "Scalability for growth",
+        "Multi‑vendor and point‑of‑sale support"
+      ],
+      "rationale": "Decoupling reads from writes allows the read model to scale independently, ensuring fast and reliable location searches under heavy load while maintaining consistency on the write side.",
+      "limitations": [
+        "Increased system complexity",
+        "Potential eventual consistency for read updates",
+        "Need for robust cache invalidation when location data changes"
+      ]
+    },
+    {
+      "cluster_id": "C5",
+      "pattern_name": "Edge Caching / CDN for Location Data",
+      "description": "Deploy edge‑located caches (e.g., Cloudflare Workers KV, AWS Lambda@Edge) that store frequently accessed location metadata close to users, reducing latency and off‑loading the central service.",
+      "source_requirement_ids": [
+        "RF9"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Reliability",
+        "Scalability",
+        "Usability"
+      ],
+      "source_driver_names": [
+        "High availability and reliability",
+        "Scalability for growth"
+      ],
+      "rationale": "Edge caching improves response times for location lookups (usability) and ensures the service remains available during central service spikes, supporting scalability and reliability.",
+      "limitations": [
+        "Risk of cache staleness when vendor locations change",
+        "Cache invalidation complexity",
+        "Additional operational overhead for edge infrastructure"
+      ]
+    },
+    {
+      "cluster_id": "C5",
+      "pattern_name": "Serverless Function‑Based Location Lookup",
+      "description": "Implement location search as a serverless function (e.g., AWS Lambda, Azure Functions) that calls the external mapping API and queries the spatial data store, invoked on demand.",
+      "source_requirement_ids": [
+        "RF9"
+      ],
+      "source_quality_attribute_names": [
+        "Availability",
+        "Reliability",
+        "Scalability",
+        "Usability"
+      ],
+      "source_driver_names": [
+        "Integration with external mapping service",
+        "High availability and reliability",
+        "Scalability for growth"
+      ],
+      "rationale": "Serverless automatically scales with request volume, provides built‑in high availability, and reduces operational burden, making it well‑suited for fluctuating location‑search traffic.",
+      "limitations": [
+        "Cold start latency",
+        "Execution time limits",
+        "Cost unpredictability at high request volumes",
+        "Continued dependency on external mapping API"
+      ]
+    }
+  ]
+}

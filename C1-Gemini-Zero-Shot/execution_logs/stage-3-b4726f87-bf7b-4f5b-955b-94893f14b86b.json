@@ -1,0 +1,16 @@
+{
+  "stage_number": 3,
+  "output_tokens": 1229,
+  "input_tokens": 78394,
+  "stage_name": "stage3-solution_design",
+  "cluster_count": null,
+  "status": "success",
+  "ended_at": "2026-12-11T14:50:16.441488+00:00",
+  "token_usage_available": true,
+  "total_tokens": 79623,
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-11T14:49:30.549765+00:00",
+  "error_type": null,
+  "duration_ms": 45892,
+  "execution_id": "b4726f87-bf7b-4f5b-955b-94893f14b86b"
+}

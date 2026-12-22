@@ -1,0 +1,260 @@
+{
+  "compatibility_analysis": [
+    {
+      "patterns": [
+        "Token-Based Authentication (JWT) with OAuth2",
+        "User Service Bounded Context (Domain‑Driven Design)"
+      ],
+      "relationship": "complementary",
+      "rationale": "JWT provides secure token-based authentication that aligns with the security requirements of the User Service bounded context, enabling protected access to user data and supporting business model flexibility.",
+      "conditions": [
+        "Integration with identity provider",
+        "Token validation and refresh handling"
+      ],
+      "affected_drivers": [
+        "Security (high)",
+        "Business model and pricing flexibility (high)"
+      ]
+    },
+    {
+      "patterns": [
+        "Repository Pattern for User Persistence",
+        "CQRS (Command Query Responsibility Segregation) for User Management"
+      ],
+      "relationship": "complementary",
+      "rationale": "Repository handles write operations for the command side of CQRS, while CQRS separates read concerns, allowing optimized data access and maintainability.",
+      "conditions": [
+        "Separate read model implementation",
+        "Clear API contracts between repository and CQRS layers"
+      ],
+      "affected_drivers": [
+        "Maintainability (medium)",
+        "Security (high)"
+      ]
+    },
+    {
+      "patterns": [
+        "CQRS (Command Query Responsibility Segregation) for User Management",
+        "User Service Bounded Context (Domain‑Driven Design)"
+      ],
+      "relationship": "complementary",
+      "rationale": "CQRS enforces separation of concerns within the User Service bounded context, aligning with DDD principles and improving modularity.",
+      "conditions": [
+        "Well-defined bounded context boundaries",
+        "Explicit API contracts between CQRS and other services"
+      ],
+      "affected_drivers": [
+        "Maintainability (medium)",
+        "Security (high)"
+      ]
+    },
+    {
+      "patterns": [
+        "CQRS (Command Query Responsibility Segregation) for Order Management",
+        "Event Sourcing"
+      ],
+      "relationship": "complementary",
+      "rationale": "Event Sourcing provides an immutable log for the write side of CQRS, enabling auditability, replay, and reliable state reconstruction.",
+      "conditions": [
+        "Event versioning strategy",
+        "Snapshot handling for large event streams"
+      ],
+      "affected_drivers": [
+        "Reliability (high)",
+        "Security (high)"
+      ]
+    },
+    {
+      "patterns": [
+        "Saga Pattern (Distributed Transaction Management)",
+        "CQRS (Command Query Responsibility Segregation) for Order Management"
+      ],
+      "relationship": "complementary",
+      "rationale": "Saga orchestrates multi‑step order workflows across services, while CQRS isolates write concerns, allowing saga to publish events for eventual consistency.",
+      "conditions": [
+        "Saga must publish events for state changes",
+        "Compensating actions implemented as events"
+      ],
+      "affected_drivers": [
+        "Reliability (high)",
+        "Availability (high)"
+      ]
+    },
+    {
+      "patterns": [
+        "Microservices Architecture",
+        "Domain-Driven Design (DDD) Bounded Context for Order"
+      ],
+      "relationship": "complementary",
+      "rationale": "Each DDD bounded context can be implemented as an independent microservice, enhancing modularity, scalability, and fault isolation.",
+      "conditions": [
+        "Clear service contracts and versioning",
+        "Synchronization of shared data via events or APIs"
+      ],
+      "affected_drivers": [
+        "Scalability (medium)",
+        "Availability (high)"
+      ]
+    },
+    {
+      "patterns": [
+        "Repository Pattern for Meal Catalog",
+        "CQRS (Command Query Responsibility Segregation) for Meal Discovery"
+      ],
+      "relationship": "complementary",
+      "rationale": "Repository manages write side (catalog updates), while CQRS provides an optimized read model for browsing and searching meals.",
+      "conditions": [
+        "Event-driven synchronization between repository and read model",
+        "Consistent data modeling"
+      ],
+      "affected_drivers": [
+        "Performance (medium)",
+        "Usability (high)"
+      ]
+    },
+    {
+      "patterns": [
+        "Event-Driven Architecture for Meal Availability",
+        "CQRS (Command Query Responsibility Segregation) for Meal Discovery"
+      ],
+      "relationship": "complementary",
+      "rationale": "Events propagate meal availability changes, updating the CQRS read model to keep meal availability fresh for users.",
+      "conditions": [
+        "Event ordering guarantees",
+        "Handling of eventual consistency"
+      ],
+      "affected_drivers": [
+        "Availability (high)",
+        "Reliability (high)"
+      ]
+    },
+    {
+      "patterns": [
+        "Dedicated Location Service with Geospatial Index",
+        "CQRS with Read-Optimized Location Query Model"
+      ],
+      "relationship": "complementary",
+      "rationale": "The location service manages write operations and spatial data; the CQRS read model uses the geospatial index for fast proximity queries.",
+      "conditions": [
+        "Cache invalidation on location updates",
+        "Synchronization of write and read models"
+      ],
+      "affected_drivers": [
+        "Availability (high)",
+        "Scalability (medium)"
+      ]
+    },
+    {
+      "patterns": [
+        "Edge Caching / CDN for Location Data",
+        "Serverless Function-Based Location Lookup"
+      ],
+      "relationship": "complementary",
+      "rationale": "Edge caching reduces latency for serverless location lookup functions, improving usability and availability.",
+      "conditions": [
+        "Cache invalidation strategy on location changes",
+        "Consistent cache refresh policy"
+      ],
+      "affected_drivers": [
+        "Usability (high)",
+        "Availability (high)"
+      ]
+    },
+    {
+      "patterns": [
+        "Strategy Pattern for Pricing and Promotion Logic",
+        "Rule Engine for Configurable Promotion Logic"
+      ],
+      "relationship": "complementary",
+      "rationale": "Strategy selects concrete pricing algorithms, while the Rule Engine defines business rules; together they enable flexible promotion handling.",
+      "conditions": [
+        "Clear interface between strategy and rule engine",
+        "Dynamic loading of rule definitions"
+      ],
+      "affected_drivers": [
+        "Business model and pricing flexibility (high)",
+        "Usability (medium)"
+      ]
+    },
+    {
+      "patterns": [
+        "Decorator Pattern for Order-Level Promotional Enhancements",
+        "Strategy Pattern for Pricing and Promotion Logic"
+      ],
+      "relationship": "complementary",
+      "rationale": "Decorator adds promotional discounts to orders, leveraging the selected pricing strategy for dynamic composition of offers.",
+      "conditions": [
+        "Avoid decorator explosion via well-defined interfaces",
+        "UI must present combined promotions clearly"
+      ],
+      "affected_drivers": [
+        "Usability (medium)",
+        "Maintainability (medium)"
+      ]
+    },
+    {
+      "patterns": [
+        "External Mapping Service Integration Pattern",
+        "Dedicated Location Service with Geospatial Index"
+      ],
+      "relationship": "complementary",
+      "rationale": "Integration pattern isolates the external mapping provider, while the location service uses its results to maintain spatial data for fast queries.",
+      "conditions": [
+        "API rate limits and privacy compliance",
+        "Synchronization of mapping data with location updates"
+      ],
+      "affected_drivers": [
+        "Interoperability (low)",
+        "Security (medium)"
+      ]
+    },
+    {
+      "patterns": [
+        "Saga Pattern (Distributed Transaction Management)",
+        "Event Sourcing"
+      ],
+      "relationship": "potential conflict",
+      "rationale": "Saga expects immediate transactional consistency, whereas Event Sourcing provides eventual consistency; misalignment can cause correctness issues.",
+      "conditions": [
+        "Saga must be designed to work with eventual consistency via compensating events",
+        "Event ordering guarantees needed"
+      ],
+      "affected_drivers": [
+        "Reliability (high)",
+        "Security (high)"
+      ]
+    },
+    {
+      "patterns": [
+        "Microservices Architecture",
+        "Repository Pattern for User Persistence"
+      ],
+      "relationship": "potential redundancy/conflict",
+      "rationale": "Repository adds indirection within a microservice that already owns its data, potentially duplicating responsibilities; should be lightweight.",
+      "conditions": [
+        "Repository should be confined to a single service",
+        "Avoid duplication of data access logic"
+      ],
+      "affected_drivers": [
+        "Maintainability (medium)",
+        "Performance (medium)"
+      ]
+    },
+    {
+      "patterns": [
+        "CQRS (Command Query Responsibility Segregation) for Order Management",
+        "Microservices Architecture"
+      ],
+      "relationship": "complementary",
+      "rationale": "CQRS defines separate read/write models that can be implemented as distinct microservices, enhancing scalability and fault isolation.",
+      "conditions": [
+        "Clear service boundaries",
+        "Data duplication strategy (e.g., eventual consistency)"
+      ],
+      "affected_drivers": [
+        "Scalability (high)",
+        "Availability (high)"
+      ]
+    }
+  ]
+}

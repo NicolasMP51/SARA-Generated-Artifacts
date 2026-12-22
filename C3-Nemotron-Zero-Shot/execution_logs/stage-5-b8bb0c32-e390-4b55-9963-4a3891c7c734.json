@@ -1,0 +1,16 @@
+{
+  "stage_number": 5,
+  "output_tokens": 46316,
+  "input_tokens": 545592,
+  "stage_name": "stage5-adr_generation",
+  "cluster_count": 5,
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "ended_at": "2026-12-17T13:22:59.424029+00:00",
+  "token_usage_available": true,
+  "total_tokens": 591908,
+  "status": "success",
+  "started_at": "2026-12-17T13:11:53.245865+00:00",
+  "error_type": null,
+  "duration_ms": 666178,
+  "execution_id": "b8bb0c32-e390-4b55-9963-4a3891c7c734"
+}

@@ -1,0 +1,35 @@
+graph LR
+  API_Gateway["API Gateway"]
+  Auth_Service["Auth Service (JWT)"]
+  User_Service["User Service"]
+  Order_Service["Order Service"]
+  Meal_Service["Meal Service"]
+  Promotion_Service["Promotion Service"]
+  Location_Service["Location Service"]
+  Event_Bus["Event Bus"]
+  Event_Store["Event Store"]
+  Saga_Orchestrator["Saga Orchestrator"]
+  Client_App["Client Application"]
+  Map_Provider["Google Maps"]
+
+  Client_App --> API_Gateway
+  API_Gateway --> Auth_Service
+  API_Gateway --> User_Service
+  API_Gateway --> Order_Service
+  API_Gateway --> Meal_Service
+  API_Gateway --> Promotion_Service
+  API_Gateway --> Location_Service
+
+  Auth_Service --> User_Service
+
+  User_Service --> Event_Bus
+  Order_Service --> Event_Bus
+  Meal_Service --> Event_Bus
+  Promotion_Service --> Event_Bus
+  Location_Service --> Event_Bus
+
+  Event_Bus --> Event_Store
+
+  Saga_Orchestrator --> Order_Service
+
+  Location_Service --> Map_Provider

@@ -1,0 +1,81 @@
+{
+  "clusters": [
+    {
+      "cluster_id": "C1",
+      "name": "User Management & Account Settings",
+      "description": "Functionality related to user registration, authentication, and profile editing.",
+      "requirement_ids": ["RF1", "RF2"],
+      "quality_attributes": ["Security", "Privacy", "Usability", "Maintainability"],
+      "drivers": ["Security and privacy of user data", "Business model and pricing flexibility"],
+      "rationale": [
+        "User registration and profile updates involve sensitive credentials and health data, requiring strong security and privacy guarantees.",
+        "Usability is essential for intuitive account creation and editing.",
+        "Maintainability supports frequent profile changes and evolving business needs.",
+        "Business model concerns drive the need for affordable and clear pricing for account-related services."
+      ]
+    },
+    {
+      "cluster_id": "C2",
+      "name": "Order Management",
+      "description": "Functions for creating, updating, and viewing user orders.",
+      "requirement_ids": ["RF3", "RF4"],
+      "quality_attributes": ["Reliability", "Availability", "Security", "Privacy", "Usability", "Maintainability"],
+      "drivers": ["High availability and reliability", "Security and privacy of user data", "Business model and pricing flexibility"],
+      "rationale": [
+        "Order processing must be reliable and available to ensure correct modifications and history retrieval.",
+        "Security and privacy protect order details and user data.",
+        "Usability provides clear order management interfaces.",
+        "Maintainability allows evolution of order workflows.",
+        "High availability and reliability are critical for continuous order handling.",
+        "Business model influences pricing and promotional aspects of orders."
+      ]
+    },
+    {
+      "cluster_id": "C3",
+      "name": "Meal Discovery & Details",
+      "description": "Features for browsing, searching, and viewing meal information.",
+      "requirement_ids": ["RF5", "RF6"],
+      "quality_attributes": ["Usability", "Performance", "Availability", "Scalability", "Maintainability"],
+      "drivers": ["Multi-vendor and point-of-sale support", "Integration with external mapping service", "Scalability for growth", "High availability and reliability"],
+      "rationale": [
+        "Meal catalogs involve many vendors and locations, requiring scalable and highly available data services.",
+        "Usability and performance are needed for smooth browsing and searching.",
+        "Availability of meals per location depends on real-time data.",
+        "Integration with mapping services supports location-based availability.",
+        "Scalability ensures the system can handle growing vendor and meal inventories.",
+        "Reliability guarantees consistent access to meal details."
+      ]
+    },
+    {
+      "cluster_id": "C4",
+      "name": "Promotions & Subscription Management",
+      "description": "Capability to view and manage promotions, coupons, and subscription plans.",
+      "requirement_ids": ["RF7", "RF8"],
+      "quality_attributes": ["Usability", "Performance", "Availability", "Maintainability", "Security"],
+      "drivers": ["Business model and pricing flexibility", "Scalability for growth"],
+      "rationale": [
+        "Promotions and subscriptions require flexible pricing and clear user interfaces.",
+        "Usability ensures easy discovery and redemption of offers.",
+        "Performance and availability support real-time promotion display.",
+        "Maintainability allows frequent updates to plans and coupons.",
+        "Security protects payment and personal data associated with subscriptions.",
+        "Scalability accommodates growing user base and plan options."
+      ]
+    },
+    {
+      "cluster_id": "C5",
+      "name": "Pick‑up Location Services",
+      "description": "Functionality for locating and interacting with physical pick‑up points.",
+      "requirement_ids": ["RF9"],
+      "quality_attributes": ["Availability", "Interoperability", "Usability", "Reliability"],
+      "drivers": ["Integration with external mapping service", "High availability and reliability", "Scalability for growth", "Multi-vendor and point-of-sale support"],
+      "rationale": [
+        "Pick‑up location discovery relies on external mapping integration and real-time location data.",
+        "Usability and reliability ensure users can find and access pick‑up points without issues.",
+        "Availability of locations must be up‑to‑date.",
+        "Scalability supports an expanding network of pick‑up locations.",
+        "The multi‑vendor driver influences the variety of pick‑up options available."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "summary": [
+    {
+      "alternative_id": "A1",
+      "name": "Secure Microservices Mesh",
+      "description": "A robust, highly scalable microservices architecture relying on a dedicated API Gateway for all external traffic and a centralized IdP for identity management. Data is strictly encapsulated in bounded contexts, particularly for user sensitive information.",
+      "satisfaction_score": 86.66666666666667
+    },
+    {
+      "alternative_id": "A2",
+      "name": "Integrated Security-First Modular Architecture",
+      "description": "A more consolidated approach than pure microservices, using a modular design for core business capabilities. Security is integrated via a robust API gateway and centralized authentication, with strict data encapsulation for profile information.",
+      "satisfaction_score": 76.66666666666667
+    }
+  ]
+}

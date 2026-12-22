@@ -1,0 +1,25 @@
+{
+  "compatibility_analysis": [
+    {
+      "patterns": ["Identity Provider (IdP) / Centralized Authentication Service", "API Gateway (with Security Mediation)"],
+      "relationship": "complementary",
+      "rationale": "The API Gateway acts as the policy enforcement point, validating tokens issued by the Centralized IdP, which acts as the policy decision point. They work together to secure the system perimeter while delegating identity management.",
+      "conditions": ["The API Gateway must support standard token-based authentication (e.g., JWT/OAuth2) compatible with the chosen IdP."],
+      "affected_drivers": ["Security and Privacy of User Data"]
+    },
+    {
+      "patterns": ["Data Isolation / Encrypted Data Store", "API Gateway (with Security Mediation)"],
+      "relationship": "complementary",
+      "rationale": "The API Gateway can enforce authorization checks to ensure that only authorized users or services access the isolated data store, ensuring sensitive health data is handled according to the defined policies.",
+      "conditions": ["Requires strong service-to-service authentication (e.g., mTLS) between the gateway/services and the isolated store."],
+      "affected_drivers": ["Security and Privacy of User Data"]
+    },
+    {
+      "patterns": ["API Gateway", "CQRS (Command Query Responsibility Segregation)"],
+      "relationship": "complementary",
+      "rationale": "The API Gateway handles the external interface, routing traffic efficiently to either the command (write) or query (read) side of the CQRS implementation, allowing optimization of both.",
+      "conditions": ["Gateway must be configured to route to different endpoints based on HTTP method (e.g., POST/PUT/DELETE to command services, GET to query services)."],
+      "affected_drivers": ["Availability and High-Traffic Readiness"]
+    }
+  ]
+}

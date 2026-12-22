@@ -1,0 +1,16 @@
+{
+  "stage_number": 6,
+  "output_tokens": 469,
+  "input_tokens": 16022,
+  "stage_name": "stage6-architecture_diagram",
+  "cluster_count": null,
+  "status": "success",
+  "ended_at": "2026-12-11T14:56:42.772634+00:00",
+  "token_usage_available": true,
+  "total_tokens": 16491,
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-11T14:56:20.310090+00:00",
+  "error_type": null,
+  "duration_ms": 22463,
+  "execution_id": "18f77bd8-6576-4cd5-b6ad-22d63e3c26cd"
+}

@@ -1,0 +1,238 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "RF1",
+      "requirement_description": "As a user, I want to self-register in the system, and then authenticate using ID and password.",
+      "implicit_behaviors": [
+        "Create a new user account",
+        "Store user identifier and password securely",
+        "Possibly verify email or phone",
+        "Generate authentication token or session"
+      ],
+      "ambiguities": [
+        "What format is the ID (email, username, etc.)?",
+        "Is email verification required?",
+        "What are the password complexity requirements?",
+        "Will there be social login options?"
+      ]
+    },
+    {
+      "requirement_id": "RF2",
+      "requirement_description": "As a user, I want to update my profile information, including dietary restrictions and health information. The profile information should be viewable and editable.",
+      "implicit_behaviors": [
+        "Allow viewing current profile details",
+        "Enable editing of profile fields",
+        "Validate dietary restriction and health information inputs",
+        "Persist updated profile data"
+      ],
+      "ambiguities": [
+        "Which specific profile fields are included beyond dietary restrictions and health information?",
+        "Are there mandatory vs optional fields?",
+        "What validation rules apply to dietary and health data?",
+        "How often can profile be updated?"
+      ]
+    },
+    {
+      "requirement_id": "RF3",
+      "requirement_description": "As a user, I want to update a meal order.",
+      "implicit_behaviors": [
+        "Identify the specific order to be updated",
+        "Allow modification of order items, quantities, or pickup details",
+        "Check that order is in a modifiable state",
+        "Persist changes and notify user"
+      ],
+      "ambiguities": [
+        "Under what conditions can an order be updated (e.g., before pickup, after payment)?",
+        "Can items be added or removed?",
+        "Is there a time limit for updates?",
+        "Will updates affect order history?"
+      ]
+    },
+    {
+      "requirement_id": "RF4",
+      "requirement_description": "As a user, I want to view my order history.",
+      "implicit_behaviors": [
+        "Retrieve list of past orders",
+        "Optionally filter by date range or order status",
+        "Display order details (items, dates, status)"
+      ],
+      "ambiguities": [
+        "What time span covers the history (last 30 days, all time)?",
+        "Can orders be filtered by status (e.g., completed, pending)?",
+        "Is detailed item information included?"
+      ]
+    },
+    {
+      "requirement_id": "RF5",
+      "requirement_description": "As a user, I want to browse meal options, search for meals by ingredients or other criteria, and check meal availability per location.",
+      "implicit_behaviors": [
+        "Display a catalog of available meals",
+        "Support search by ingredients, name, or other criteria",
+        "Show availability status for selected location",
+        "Enable browsing (pagination, categories)"
+      ],
+      "ambiguities": [
+        "What search criteria are supported beyond ingredients?",
+        "How is 'availability per location' defined (stock levels, delivery eligibility)?",
+        "Is location selected by user or derived from current location?",
+        "How frequently is availability updated?"
+      ]
+    },
+    {
+      "requirement_id": "RF6",
+      "requirement_description": "As a user, I want to see information about a meal, such as: ingredients, nutrition facts, ratings, reviews, etc.",
+      "implicit_behaviors": [
+        "Retrieve detailed meal data",
+        "Provide ingredients list",
+        "Show nutrition facts (calories, macros, etc.)",
+        "Display user ratings and reviews",
+        "Possibly include allergens or preparation time"
+      ],
+      "ambiguities": [
+        "Which specific meal attributes are included (e.g., preparation time, chef information)?",
+        "How are nutrition facts sourced (vendor-provided, standardized)?",
+        "How are ratings and reviews aggregated or filtered?",
+        "Is there a limit on the amount of information displayed?"
+      ]
+    },
+    {
+      "requirement_id": "RF7",
+      "requirement_description": "As a user, I want to browse promotions and coupons.",
+      "implicit_behaviors": [
+        "Display available promotions and coupons",
+        "Show terms and conditions (expiration, eligibility)",
+        "Allow application of coupons during checkout",
+        "Track promotion usage"
+      ],
+      "ambiguities": [
+        "Are promotions user-specific or global?",
+        "Can multiple coupons be stacked?",
+        "What is the redemption process?",
+        "How are promotions updated or removed?"
+      ]
+    },
+    {
+      "requirement_id": "RF8",
+      "requirement_description": "As a user, I want to browse subscription plans.",
+      "implicit_behaviors": [
+        "Present available subscription options",
+        "Describe plan features, pricing, and commitment terms",
+        "Allow selection or enrollment in a plan",
+        "Manage subscription status"
+      ],
+      "ambiguities": [
+        "What differentiates subscription plans (e.g., meal count, frequency)?",
+        "Are there trial periods or cancellation policies?",
+        "How are subscription benefits integrated with promotions?"
+      ]
+    },
+    {
+      "requirement_id": "RF9",
+      "requirement_description": "As a user, I want to find a pick-up location (e.g., smart fridges, vendor kosks, restaurants) using a maps provider (e.g., Google Maps).",
+      "implicit_behaviors": [
+        "Locate nearby pick-up points using maps service",
+        "Display location details (address, hours, availability)",
+        "Provide navigation options",
+        "Possibly show real-time stock or queue length"
+      ],
+      "ambiguities": [
+        "Which map provider(s) are supported?",
+        "How is the user's current location determined (GPS, manual entry)?",
+        "What defines a 'pick-up location' (type, distance, operational hours)?",
+        "Is inventory or wait time displayed for each location?"
+      ]
+    }
+  ],
+  "cross_requirement_relationships": [
+    {
+      "requirement_ids": ["RF1", "RF2"],
+      "relationship_type": "dependency",
+      "description": "User must be registered (RF1) to have a profile that can be updated (RF2).",
+      "evidence": ["RF1", "RF2"]
+    },
+    {
+      "requirement_ids": ["RF1", "RF4"],
+      "relationship_type": "dependency",
+      "description": "User registration (RF1) is required to view personal order history (RF4).",
+      "evidence": ["RF1", "RF4"]
+    },
+    {
+      "requirement_ids": ["RF1", "RF5"],
+      "relationship_type": "dependency",
+      "description": "User must be registered (RF1) to browse and search meal options (RF5).",
+      "evidence": ["RF1", "RF5"]
+    },
+    {
+      "requirement_ids": ["RF1", "RF6"],
+      "relationship_type": "dependency",
+      "description": "User registration (RF1) enables access to detailed meal information (RF6).",
+      "evidence": ["RF1", "RF6"]
+    },
+    {
+      "requirement_ids": ["RF1", "RF7"],
+      "relationship_type": "dependency",
+      "description": "User registration (RF1) is needed to view personalized promotions and coupons (RF7).",
+      "evidence": ["RF1", "RF7"]
+    },
+    {
+      "requirement_ids": ["RF1", "RF8"],
+      "relationship_type": "dependency",
+      "description": "User registration (RF1) is required to browse subscription plans (RF8).",
+      "evidence": ["RF1", "RF8"]
+    },
+    {
+      "requirement_ids": ["RF1", "RF9"],
+      "relationship_type": "dependency",
+      "description": "User registration (RF1) may be needed to provide personalized location search results (RF9).",
+      "evidence": ["RF1", "RF9"]
+    },
+    {
+      "requirement_ids": ["RF2", "RF5"],
+      "relationship_type": "overlap",
+      "description": "Dietary restrictions and health information (RF2) are used as search criteria for meal browsing (RF5).",
+      "evidence": ["RF2", "RF5"]
+    },
+    {
+      "requirement_ids": ["RF5", "RF6"],
+      "relationship_type": "overlap",
+      "description": "Both RF5 (browse meals) and RF6 (view meal details) involve accessing meal catalog and detailed information.",
+      "evidence": ["RF5", "RF6"]
+    },
+    {
+      "requirement_ids": ["RF6", "RF7"],
+      "relationship_type": "dependency",
+      "description": "Meal detail information (RF6) can be associated with relevant promotions and coupons (RF7).",
+      "evidence": ["RF6", "RF7"]
+    },
+    {
+      "requirement_ids": ["RF7", "RF8"],
+      "relationship_type": "overlap",
+      "description": "Promotions (RF7) and subscription plans (RF8) both concern user pricing and benefits.",
+      "evidence": ["RF7", "RF8"]
+    },
+    {
+      "requirement_ids": ["RF3", "RF4"],
+      "relationship_type": "shared concern",
+      "description": "Updating an order (RF3) and viewing order history (RF4) both rely on order data management.",
+      "evidence": ["RF3", "RF4"]
+    },
+    {
+      "requirement_ids": ["RF5", "RF9"],
+      "relationship_type": "dependency",
+      "description": "Meal availability per location (RF5) informs the selection of pick-up locations (RF9).",
+      "evidence": ["RF5", "RF9"]
+    },
+    {
+      "requirement_ids": ["RF3", "RF5"],
+      "relationship_type": "dependency",
+      "description": "Order updates (RF3) may be performed for meals selected via browsing (RF5).",
+      "evidence": ["RF3", "RF5"]
+    },
+    {
+      "requirement_ids": ["RF9", "RF5"],
+      "relationship_type": "dependency",
+      "description": "Pick-up location finding (RF9) depends on location data also used for meal availability checks (RF5).",
+      "evidence": ["RF9", "RF5"]
+    }
+  ]
+}

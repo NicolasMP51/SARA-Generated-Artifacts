@@ -1,0 +1,67 @@
+{
+  "quality_attributes": [
+    {
+      "name": "Security",
+      "description": "Protection of user credentials, personal health data, and dietary information from unauthorized access.",
+      "rationale": "User registration and authentication (RF1) require secure storage and transmission of credentials; profile updates (RF2) involve sensitive health and dietary data that must be protected.",
+      "source_requirement_ids": ["RF1", "RF2"],
+      "priority": "high"
+    },
+    {
+      "name": "Usability",
+      "description": "The system must be intuitive and easy to use for registration, profile management, meal browsing, ordering, and location finding.",
+      "rationale": "Requirements RF1, RF2, RF5, RF6, RF7, RF8, RF9 all describe user interactions that require clear, efficient interfaces.",
+      "source_requirement_ids": ["RF1", "RF2", "RF5", "RF6", "RF7", "RF8", "RF9"],
+      "priority": "high"
+    },
+    {
+      "name": "Reliability",
+      "description": "The system must reliably process orders, maintain accurate data, and ensure consistent functionality across all user actions.",
+      "rationale": "Order updates (RF3), order history viewing (RF4), meal availability checks (RF5), and pick‑up location searches (RF9) depend on dependable operation.",
+      "source_requirement_ids": ["RF3", "RF4", "RF5", "RF9"],
+      "priority": "high"
+    },
+    {
+      "name": "Availability",
+      "description": "The system and its services (catalog, location data, promotions) must be accessible to users when needed.",
+      "rationale": "Meal availability per location (RF5) and pick‑up location finding (RF9) require the system to be up and serving requests.",
+      "source_requirement_ids": ["RF5", "RF9", "RF1"],
+      "priority": "high"
+    },
+    {
+      "name": "Performance",
+      "description": "Response times for browsing meals, searching, viewing details, and updating orders should be fast to provide a smooth user experience.",
+      "rationale": "Requirements involving browsing (RF5), viewing details (RF6), and order updates (RF3) imply the need for timely responses.",
+      "source_requirement_ids": ["RF5", "RF6", "RF3"],
+      "priority": "medium"
+    },
+    {
+      "name": "Scalability",
+      "description": "The architecture should support an increasing number of vendors, meals, locations, and users without degradation.",
+      "rationale": "The long‑term goal of multiple vendors and multiple points of sale (RF5, RF9) indicates a need to scale.",
+      "source_requirement_ids": ["RF5", "RF9"],
+      "priority": "medium"
+    },
+    {
+      "name": "Maintainability",
+      "description": "The system should be structured to allow easy modification of user profiles, orders, promotions, and subscription plans.",
+      "rationale": "Frequent updates to profile information (RF2), order modifications (RF3), promotions (RF7), and subscription plans (RF8) suggest a maintainable code base.",
+      "source_requirement_ids": ["RF2", "RF3", "RF7", "RF8"],
+      "priority": "medium"
+    },
+    {
+      "name": "Privacy",
+      "description": "User personal and health data must be handled in compliance with privacy expectations and regulations.",
+      "rationale": "Profile data (RF2) includes health and dietary information that is sensitive and requires privacy safeguards.",
+      "source_requirement_ids": ["RF2"],
+      "priority": "high"
+    },
+    {
+      "name": "Interoperability",
+      "description": "The system must integrate with external services, such as mapping providers, to provide location data.",
+      "rationale": "Pick‑up location search (RF9) relies on a maps provider, indicating interoperability needs.",
+      "source_requirement_ids": ["RF9"],
+      "priority": "low"
+    }
+  ]
+}

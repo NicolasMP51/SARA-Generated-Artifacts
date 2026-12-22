@@ -1,0 +1,16 @@
+{
+  "stage_number": 1,
+  "output_tokens": 2958,
+  "input_tokens": 130095,
+  "stage_name": "stage1-requirements_drivers",
+  "cluster_count": null,
+  "status": "success",
+  "ended_at": "2026-12-11T14:47:55.367709+00:00",
+  "token_usage_available": true,
+  "total_tokens": 133053,
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-11T14:46:45.784931+00:00",
+  "error_type": null,
+  "duration_ms": 69583,
+  "execution_id": "7c30cfbd-977d-4f0b-bf6e-097147127329"
+}
